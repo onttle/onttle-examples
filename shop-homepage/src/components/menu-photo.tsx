@@ -4,8 +4,8 @@ import { useState } from "react";
 import { CategoryIcon } from "./category-icon";
 
 /**
- * A plain <img> from the signed URL that came with this render (not next/image: the URL expires, so it must not be
- * kept in an image cache). If the URL has already expired, or there is no photo, the category block shows instead.
+ * A plain <img> pointing at /menu-photo/<id>, which redirects to a fresh signed URL (not next/image: the URL expires,
+ * so it must not be kept in an image cache). If the photo fails to load, or there is none, the category block shows.
  */
 export function MenuPhoto({
   url,

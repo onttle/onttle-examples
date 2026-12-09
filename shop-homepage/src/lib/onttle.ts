@@ -1,5 +1,6 @@
 import "server-only";
 
+import { BASE_PATH } from "./base-path";
 import { addDays } from "./today";
 
 /**
@@ -12,6 +13,7 @@ import { addDays } from "./today";
  *   GET /tables/menu-items             { list, pagination }; data.menu_category is [{ id, name }] (an array)
  *   GET /tables/notices                { list, pagination }; data.body is { json, html, markdown, plain }
  *   GET /tables/business-hours         { list, pagination }
+ *   GET /tables/menu-items/{id}        one row (fresh photo URL for /menu-photo/[id])
  * - Every fetch is cached for 60 seconds, the same as the pages' `revalidate`. The owner's edits in the dashboard send
  *   no webhook, so this is how they reach the site: within about a minute, without a redeploy.
  * - Read-only: this module makes no POST / PUT / DELETE call.
@@ -59,7 +61,9 @@ async function safely<T>(label: string, read: () => Promise<T>): Promise<T | nul
   try {
     return await read();
   } catch (error) {
-    const message = error instanceof OnttleError || error instanceof Error ? error.message : "unknown error";
+    // The message and the network cause (e.g. ECONNRESET) only: never the URL's query, the key or a response body.
+    const cause = error instanceof Error && error.cause instanceof Error ? ` (${error.cause.message})` : "";
+    const message = error instanceof Error ? `${error.message}${cause}` : "unknown error";
     console.error(`[onttle] ${label} failed: ${message}`);
     return null;
   }
@@ -188,7 +192,11 @@ export interface MenuItem {
   name: string;
   description: string;
   price: number | null;
-  /** A signed URL, valid for minutes: used for this render only, never stored. */
+  /**
+   * This app's own photo URL (`/menu-photo/<row id>`), never Onttle's signed URL. The signed URL expires in 5 minutes,
+   * and an ISR page can be older than that when it is served stale after a quiet spell, so the page only links to the
+   * route handler, which asks Onttle for a fresh URL and redirects to it.
+   */
   photoUrl: string | null;
   photoAlt: string;
   category: Category | null;
@@ -218,7 +226,7 @@ function toMenuItem(row: RawMenuItem): MenuItem {
     name,
     description: d.description?.trim() ?? "",
     price: typeof d.price === "number" ? d.price : null,
-    photoUrl: photoUrl(photo),
+    photoUrl: photo ? `${BASE_PATH}/menu-photo/${encodeURIComponent(row.id)}` : null,
     photoAlt: photo?.description?.trim() || name,
     // Arrives as an array even for a single value: the first element is the category.
     category: first(d.menu_category),
@@ -229,6 +237,17 @@ function toMenuItem(row: RawMenuItem): MenuItem {
 }
 
 const MENU_SORT = "sort_order:asc";
+
+/**
+ * A fresh signed URL of one menu item's photo (item endpoint), or null. Cached for 60 seconds: the URL Onttle returns
+ * lives 300 seconds, so a cached one still has at least 4 minutes left.
+ */
+export function getMenuPhotoUrl(id: string): Promise<string | null> {
+  return safely("getMenuPhotoUrl", async () => {
+    const row = await onttle<RawMenuItem>(`/tables/menu-items/${encodeURIComponent(id)}`);
+    return photoUrl(first(row.data.photo));
+  });
+}
 
 /** Every published menu item, sort_order ascending, all pages. */
 export function getMenuItems(): Promise<MenuItem[] | null> {

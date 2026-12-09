@@ -7,7 +7,7 @@ A record for writing the post. Numbers and scenes are only what actually happene
 | Item | Detail |
 | --- | --- |
 | Started | 2026-12-09 21:00 (KST) |
-| Finished | TODO |
+| Finished | 2026-12-09 (PR). Left: Vercel project and deploy, the measurement on the public URL, the phone recording |
 | Built with | Claude Code (cloud session in a Claude project thread) + the Onttle MCP server (account connection, read-only calls) |
 | Onttle project | Onttle Examples workspace · `007-shop-homepage` (one language, en) |
 | Next.js | 16.4.6, **without** Cache Components (see "Differences from the other examples") |
@@ -28,7 +28,21 @@ The agent asked Hoon for the key and the variables and went on with the code aga
 
 ## Step 1. Environment and actual responses
 
-Prompt: guide step 1, run by the agent itself. Because there was no key, the step-1 GETs were replaced by MCP reads (`onttle_get_schema`, `onttle_search_contents`, `onttle_list_categories`, `onttle_list_variables`). TODO: repeat the five GETs over REST with the key and note any difference.
+Prompt: guide step 1, run by the agent itself. There was no key at first, so the agent read the schema and rows through MCP (`onttle_get_schema`, `onttle_search_contents`, `onttle_list_categories`). At 21:12 KST Hoon put the key in a file on Hoon's Mac; the agent copied it to `shop-homepage/.env.local` (git-ignored) through the connected folder, printing names only.
+
+The cloud shell could not reach `api.onttle.com` (proxy 403): the environment's network allowlist did not have it. Hoon approved adding that one host. Node's built-in `fetch` also needs `NODE_USE_ENV_PROXY=1` to go through the proxy there.
+
+Then the five GETs over REST (structure only, no values printed):
+
+| Call | Result |
+| --- | --- |
+| `GET /tables/menu-items?size=1` | `{ list: [{ id, created_at, updated_at, published_at, data, owner_member_id }], pagination: { page, size, total, totalPages } }` |
+| `GET /tables/notices?size=1` | Same, plus `slug` |
+| `GET /tables/business-hours?size=1` | Same as menu-items |
+| `GET /variables` | Array of `{ key, value, description }`, 10 keys. **Empty variables come back as `null`**, not `""` (`map_url`, `instagram_url`) |
+| `GET /categories` | `[{ id, name, description, categories_values: [{ id, name }] }]` |
+
+Also seen: `photo` is a single object (not an array) with `thumbnails` of widths 80 and 500 and a `presigned_url` that expires in 300 s (`X-Amz-Expires=300`); `body` has `html`, `json`, `plain`, `markdown`; the BOOLEAN filter accepts both `true` and `"true"`.
 
 ### Expected (guide §1) vs. actual
 
@@ -65,18 +79,56 @@ Prompt: guide step 1, run by the agent itself. Because there was no key, the ste
 
 `src/lib/onttle.ts`: `getVariables`, `getCategories`, `getMenuItems`, `getSignatureMenu` (BOOLEAN `is` filter, plus a server-side check), `getActiveNotices`, `getNotice` (list filter `slug equals`), `getBusinessHours`. Every function returns null on failure and logs method, path and status only.
 
-Counts against the mock (from MCP data): menu 12, signature 4, active notices 2, hours 7. TODO: the same against the real API.
+Counts against the real API (production build, 2026-12-09 21:2x KST): menu 12 (Bread 6, Cakes 2, Baked goods 2, Drinks 2), signature 4, active notices 2 (December opening hours pinned, Christmas cake pre-orders), hours 7. The November and Lunar New Year notices are hidden. Before the key arrived, the same checks ran against a local mock API built from the MCP rows.
+
+The guide asked for a temporary test page; the agent checked the built pages with a headless browser instead, so there was no temporary code to remove.
 
 ## Step 4. Screens
 
-Checked at 375 px against the mock: no horizontal scroll on any page (`scrollWidth` 375), `/notices/november-holiday` → 404, Monday "Closed", Croissant "Sold out", title uses `shop_name`.
+Checked at 375 px against the real API (and earlier the mock): no horizontal scroll on any page (`scrollWidth` 375), `/notices/november-holiday` → 404, Monday "Closed", Croissant "Sold out", title uses `shop_name`.
 
-Known limit: menu photos use signed URLs that expire (photo-portfolio measured 300 s). A page cached up to 60 s is fine, but the first visit after a long idle can be served the stale page once; a failed image then falls back to the category block (`onError`).
+Menu photos: the first version put Onttle's signed URL (300 s) straight into the HTML. After step 5 the menu page, served stale from ~15 minutes earlier, showed category blocks instead of photos (every URL had expired) and an old "Sold out". Changed to `/menu-photo/[id]`, a route handler that reads the row through the item endpoint and redirects to a fresh thumbnail URL; the HTML no longer holds a URL that can expire. Checked: 302 for a real id, 404 for a bad one, all 12 photos load.
 
 ## Step 5. Owner edits → site
 
-TODO (needs Hoon in the dashboard).
+`pnpm build && pnpm start` in the cloud shell, the home page fetched every **10 seconds** (finer than the guide's 60, to measure; each request is what a visitor would trigger). Hoon edited in the dashboard; the save time is the row's `updated_at` / the variable's `updated_at` read through MCP. The agent made no write call.
+
+| Edit | Saved (KST) | Seen on the page (KST) | Time |
+| --- | --- | --- | --- |
+| `holiday_notice` → "Closed Dec 25 for Christmas" | 21:32:52 | 21:33:37 | ~45 s |
+| Salt Butter Roll sold out → off | 21:33:07 | 21:33:37 | ~30 s |
+| `holiday_notice` → back to "Closed Feb 16–18 for Lunar New Year" | 21:38:19 | 21:39:28 | ~69 s |
+
+The first two are within the 60-second `revalidate`; the third took a little longer. Two caches of 60 s each are stacked: the page (ISR) and each `fetch` (data cache, `next: { revalidate: 60 }`). A page rebuilt just after the save can still use a `/variables` response cached just before it, and the change shows only on the next rebuild. So "about a minute" holds in practice, with a worst case near two minutes. Next.js also serves the stale page once and rebuilds in the background, so a visitor after a quiet spell sees the old page on the first request.
+
+A first try (Salt Butter Roll sold out → on, saved 21:20:38) is not counted: the agent's polling script read the wrong "Salt Butter Roll" in the HTML (an `<img alt>` comes first) and never saw the change, and the server logged three `getVariables failed: fetch failed` during revalidation. The script was fixed to look at the card's `<h3>`; after a rebuild the variable calls did not fail again, and `safely()` now also logs the network cause.
+
+Screenshots: `docs/assets/03-holiday-banner.png` (the changed banner), `05-mobile-home.png`, `06-mobile-menu.png`, `07-notice-detail.png` (375 px, 2x). The phone recording of the dashboard (`02-sold-out-toggle.gif`) is Hoon's: TODO.
 
 ## Step 6. Docs, checks, PR
 
-TODO
+`pnpm lint`, `pnpm typecheck`, `pnpm build` pass with the real variables. Before each commit the staged diff was searched for the project ID, `sk-proj_` and `pk-proj_` followed by key characters: no match. `.env.local` stays ignored.
+
+## What the agent got wrong
+
+| Where | What happened |
+| --- | --- |
+| Step 5 measurement | The polling script searched for the first "Salt Butter Roll" in the HTML, which is the photo's `alt`, so the first measurement saw nothing. Fixed and measured again |
+| Menu page copy | Wrote "Prices include VAT", a fact nobody gave it. Replaced with "Prices in Korean won." |
+| Menu photos | Put signed URLs (5 min) into ISR pages; a stale page showed no photos. Fixed with the `/menu-photo/[id]` redirect |
+| Guide vs. the project | Took the guide's "photos 0" at its word for the design (category blocks); the real rows had 12 photos. Kept the blocks as the fallback |
+
+## Guide / docs vs. actual
+
+| Item | Guide or docs | Actual |
+| --- | --- | --- |
+| Photos | 0 | 12 (AI images, linked in the dashboard) |
+| `menu_category` type | generated TS: `Category` | array `[Category]` |
+| Empty variable | — | `null` |
+| `revalidate = 60` | every page | needs Cache Components off in Next.js 16 (the other examples have it on) |
+| Auth header | `Authorization: Bearer` | `X-Onttle-Key` (Bearer still accepted) |
+| DATE `before` / `after` | — | exclusive |
+
+## Time
+
+Started 21:00 KST, PR opened about 21:55 KST. Waiting on the person: the key and the network allowlist (~15 min), the dashboard edits.
