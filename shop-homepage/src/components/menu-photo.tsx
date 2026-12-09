@@ -22,6 +22,6 @@ export function MenuPhoto({
   if (!url || failed) return <CategoryIcon category={category} className={className} />;
   return (
     // eslint-disable-next-line @next/next/no-img-element
-    <img src={url} alt={alt} loading="lazy" onError={() => setFailed(true)} className={`object-cover ${className}`} />
+    <img src={url} alt={alt} loading="lazy" onError={() => setFailed(true)} className={`bg-stone-100 object-cover ${className}`} />
   );
 }
