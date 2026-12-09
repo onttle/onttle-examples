@@ -7,7 +7,10 @@ import { isLocale, locales, type Locale } from "@/i18n/locales";
 import { getVariables, listFeatures, listPlans, OnttleError } from "@/lib/onttle";
 
 // Includes the basePath (e.g. https://example.onttle.com/i18n-landing)
-const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000/i18n-landing").replace(/\/+$/, "");
+const siteUrl = (
+  process.env.NEXT_PUBLIC_SITE_URL ??
+  (process.env.NODE_ENV === "production" ? "https://example.onttle.com/i18n-landing" : "http://localhost:3000/i18n-landing")
+).replace(/\/+$/, "");
 
 /** A failed section is hidden instead of failing the page. Status code only in the log. */
 async function orElse<T>(label: string, load: Promise<T>, fallback: T): Promise<T> {
@@ -24,6 +27,10 @@ export async function generateMetadata({ params }: PageProps<"/[locale]">): Prom
   if (!isLocale(locale)) return {};
   const t = await getTranslations({ locale });
   return {
+    metadataBase: new URL(siteUrl),
+    // public/og.png, the same image as onttle.com. A relative path is joined to metadataBase, basePath included.
+    openGraph: { type: "website", images: ["/og.png"] },
+    twitter: { card: "summary_large_image", images: ["/og.png"] },
     title: `Pageworks — ${t("hero.title")}`,
     description: t("hero.subtitle"),
     alternates: {

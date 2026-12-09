@@ -10,10 +10,16 @@ import "./globals.css";
 const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"] });
 
 // Includes the basePath (e.g. https://example.onttle.com/photo-portfolio)
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000/photo-portfolio";
+// Falls back to the public address in production, so that the Open Graph image URL is never a localhost one
+const siteUrl =
+  process.env.NEXT_PUBLIC_SITE_URL ??
+  (process.env.NODE_ENV === "production" ? "https://example.onttle.com/photo-portfolio" : "http://localhost:3000/photo-portfolio");
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
+  // public/og.png, the same image as onttle.com. A relative path is joined to metadataBase, basePath included.
+  openGraph: { type: "website", images: ["/og.png"] },
+  twitter: { card: "summary_large_image", images: ["/og.png"] },
   title: { default: "Seo-ha Yun Photography", template: "%s · Seo-ha Yun Photography" },
   description:
     "A photo portfolio example built on Onttle. The AI descriptions and keywords made at upload become alt text, tags and semantic search (Seo-ha Yun is a made-up photographer for this example).",

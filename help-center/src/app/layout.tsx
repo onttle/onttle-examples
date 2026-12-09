@@ -10,10 +10,16 @@ import "./globals.css";
 const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"] });
 
 // Includes the basePath (e.g. https://example.onttle.com/help-center)
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000/help-center";
+// Falls back to the public address in production, so that the Open Graph image URL is never a localhost one
+const siteUrl =
+  process.env.NEXT_PUBLIC_SITE_URL ??
+  (process.env.NODE_ENV === "production" ? "https://example.onttle.com/help-center" : "http://localhost:3000/help-center");
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
+  // public/og.png, the same image as onttle.com. A relative path is joined to metadataBase, basePath included.
+  openGraph: { type: "website", images: ["/og.png"] },
+  twitter: { card: "summary_large_image", images: ["/og.png"] },
   title: { default: "Noteforge Help Center", template: "%s · Noteforge Help Center" },
   description: "A help center example built with Onttle FAQs and an AI Agent (Noteforge is a fictional service for this example)",
 };

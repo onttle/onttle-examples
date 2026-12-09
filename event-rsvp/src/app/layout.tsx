@@ -9,10 +9,16 @@ import "./globals.css";
 const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"] });
 
 // Includes the basePath (e.g. https://example.onttle.com/event-rsvp)
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000/event-rsvp";
+// Falls back to the public address in production, so that the Open Graph image URL is never a localhost one
+const siteUrl =
+  process.env.NEXT_PUBLIC_SITE_URL ??
+  (process.env.NODE_ENV === "production" ? "https://example.onttle.com/event-rsvp" : "http://localhost:3000/event-rsvp");
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
+  // public/og.png, the same image as onttle.com. A relative path is joined to metadataBase, basePath included.
+  openGraph: { type: "website", images: ["/og.png"] },
+  twitter: { card: "summary_large_image", images: ["/og.png"] },
   title: { default: "Makers' Night", template: "%s · Makers' Night" },
   description:
     "A login-free meetup RSVP page with a seat limit, built with two linked Onttle tables and a webhook (Makers' Night is a fictional meetup for this example)",

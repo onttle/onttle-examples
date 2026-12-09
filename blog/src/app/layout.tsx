@@ -10,10 +10,16 @@ import "./globals.css";
 const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"] });
 
 // Includes the basePath (e.g. https://example.onttle.com/blog)
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000/blog";
+// Falls back to the public address in production, so that the Open Graph image URL is never a localhost one
+const siteUrl =
+  process.env.NEXT_PUBLIC_SITE_URL ??
+  (process.env.NODE_ENV === "production" ? "https://example.onttle.com/blog" : "http://localhost:3000/blog");
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
+  // public/og.png, the same image as onttle.com. A relative path is joined to metadataBase, basePath included.
+  openGraph: { type: "website", images: ["/og.png"] },
+  twitter: { card: "summary_large_image", images: ["/og.png"] },
   title: { default: "Onttle Blog", template: "%s · Onttle Blog" },
   description: "A Next.js tech blog example that uses Onttle as a headless CMS",
   alternates: { types: { "application/rss+xml": "/feed.xml" } },

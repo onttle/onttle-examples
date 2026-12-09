@@ -13,10 +13,19 @@ export const revalidate = 60;
 
 const FALLBACK_NAME = "Bakery";
 
+// Includes the basePath. The Open Graph image URL is built from it.
+const siteUrl =
+  process.env.NEXT_PUBLIC_SITE_URL ??
+  (process.env.NODE_ENV === "production" ? "https://example.onttle.com/shop-homepage" : "http://localhost:3000/shop-homepage");
+
 export async function generateMetadata(): Promise<Metadata> {
   const vars = await getVariables();
   const name = vars?.shop_name ?? FALLBACK_NAME;
   return {
+    metadataBase: new URL(siteUrl),
+    // public/og.png, the same image as onttle.com. A relative path is joined to metadataBase, basePath included.
+    openGraph: { type: "website", images: ["/og.png"] },
+    twitter: { card: "summary_large_image", images: ["/og.png"] },
     title: { default: name, template: `%s · ${name}` },
     description: vars?.shop_tagline ?? "Menu, opening hours and notices.",
   };

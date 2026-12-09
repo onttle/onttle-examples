@@ -30,7 +30,7 @@ export async function generateMetadata({ params }: PageProps<"/posts/[slug]">): 
       title: post.data.title,
       description,
       publishedTime: post.published_at ?? undefined,
-      images: cover ? [cover] : undefined,
+      images: [cover ?? "/og.png"],
     },
   };
 }
