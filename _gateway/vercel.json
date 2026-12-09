@@ -13,6 +13,8 @@
     { "source": "/event-rsvp", "destination": "https://onttle-examples-event-rsvp.vercel.app/event-rsvp" },
     { "source": "/event-rsvp/:path*", "destination": "https://onttle-examples-event-rsvp.vercel.app/event-rsvp/:path*" },
     { "source": "/photo-portfolio", "destination": "https://onttle-examples-photo-portfolio.vercel.app/photo-portfolio" },
-    { "source": "/photo-portfolio/:path*", "destination": "https://onttle-examples-photo-portfolio.vercel.app/photo-portfolio/:path*" }
+    { "source": "/photo-portfolio/:path*", "destination": "https://onttle-examples-photo-portfolio.vercel.app/photo-portfolio/:path*" },
+    { "source": "/shop-homepage", "destination": "https://onttle-examples-shop-homepage.vercel.app/shop-homepage" },
+    { "source": "/shop-homepage/:path*", "destination": "https://onttle-examples-shop-homepage.vercel.app/shop-homepage/:path*" }
   ]
 }
