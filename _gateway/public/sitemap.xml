@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://example.onttle.com/</loc></url>
+  <url><loc>https://example.onttle.com/blog</loc></url>
+  <url><loc>https://example.onttle.com/help-center</loc></url>
+  <url><loc>https://example.onttle.com/i18n-landing/ko</loc></url>
+  <url><loc>https://example.onttle.com/i18n-landing/en</loc></url>
+  <url><loc>https://example.onttle.com/feedback-board</loc></url>
+  <url><loc>https://example.onttle.com/event-rsvp</loc></url>
+  <url><loc>https://example.onttle.com/photo-portfolio</loc></url>
+  <url><loc>https://example.onttle.com/shop-homepage</loc></url>
+</urlset>
