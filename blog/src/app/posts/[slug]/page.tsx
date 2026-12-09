@@ -8,6 +8,19 @@ import remarkGfm from "remark-gfm";
 import { TagLinks } from "@/components/tag-links";
 import { coverUrl, formatDate, getPostBySlug, listPosts } from "@/lib/onttle";
 
+// Public address of this app, basePath included (the same value as `siteUrl` in layout.tsx)
+const SITE_URL = (
+  process.env.NEXT_PUBLIC_SITE_URL ??
+  (process.env.NODE_ENV === "production" ? "https://example.onttle.com/blog" : "http://localhost:3000/blog")
+).replace(/\/+$/, "");
+
+/** schema.org structured data. `<` is escaped so that text from the CMS cannot close the script element. */
+function JsonLd({ data }: { data: Record<string, unknown> }) {
+  return (
+    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(data).replace(/</g, "\\u003c") }} />
+  );
+}
+
 // At build time only the first page of latest posts is prerendered; the rest are generated on first request and cached.
 export async function generateStaticParams() {
   const { posts } = await listPosts(1);
@@ -41,8 +54,26 @@ async function PostBody({ params }: { params: PageProps<"/posts/[slug]">["params
   if (!post) notFound();
 
   const cover = coverUrl(post);
+  const url = `${SITE_URL}/posts/${encodeURIComponent(post.slug ?? "")}`;
   return (
     <article>
+      {/* BlogPosting structured data: lets search and answer engines name the article, its dates and its source */}
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "BlogPosting",
+          "@id": url,
+          mainEntityOfPage: url,
+          headline: post.data.title,
+          description: post.data.excerpt ?? undefined,
+          image: cover ?? `${SITE_URL}/og.png`,
+          datePublished: post.published_at ?? undefined,
+          dateModified: post.updated_at,
+          keywords: post.data.tags?.length ? post.data.tags.join(", ") : undefined,
+          author: { "@type": "Organization", name: "Onttle", url: "https://onttle.com" },
+          publisher: { "@type": "Organization", name: "Onttle", url: "https://onttle.com" },
+        }}
+      />
       <header className="mb-8">
         <time className="text-sm text-muted-foreground" dateTime={post.published_at ?? undefined}>
           {formatDate(post.published_at)}
