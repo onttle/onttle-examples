@@ -8,7 +8,7 @@ AI coding agents and people both follow these rules.
 - `<name>/docs/BUILD_LOG.md`: the build record (prompts per step, what the agent got wrong, where it got stuck).
 - `<name>/docs/POST.md`: the post written from this example. Front matter `status: draft | published`.
 - `<name>/docs/assets/`: screenshots and GIFs.
-- `_gateway/`: the exception. It is not an app but the `example.onttle.com` router (`vercel.json` rewrites + the index page). When you add an example, register it here too: two rewrite lines in `_gateway/vercel.json` (`/<name>` and `/<name>/:path*` → `https://onttle-examples-<name>.vercel.app/<name>…`) and one list item in `_gateway/public/index.html`.
+- `_gateway/`: the exception. It is not an app but the `example.onttle.com` router (`vercel.json` rewrites + the index page). When you add an example, register it here too: two rewrite lines in `_gateway/vercel.json` (`/<name>` and `/<name>/:path*` → `https://onttle-examples-<name>.vercel.app/<name>…`) one list item in `_gateway/public/index.html`, one `<url>` in `_gateway/public/sitemap.xml`, and one line in `_gateway/public/llms.txt`. In the example's `next.config.ts`, keep the canonical `Link` header (`headers()`), so that its `*.vercel.app` address is not indexed as a duplicate.
 
 ## Onttle API
 
