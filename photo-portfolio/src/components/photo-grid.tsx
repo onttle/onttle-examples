@@ -11,7 +11,7 @@ export function PhotoGrid({ photos, extra }: { photos: Photo[]; extra?: (photo: 
       {photos.map((photo, i) => (
         <li key={photo.id}>
           <Link href={`/photos/${photo.slug}`} className="group block">
-            <div className="aspect-[4/3] overflow-hidden bg-neutral-100">
+            <div className="aspect-[4/3] overflow-hidden bg-muted">
               <PhotoImage
                 photo={photo}
                 sizes={GRID_SIZES}
@@ -20,7 +20,7 @@ export function PhotoGrid({ photos, extra }: { photos: Photo[]; extra?: (photo: 
               />
             </div>
             <p className="mt-2 text-sm font-medium group-hover:underline">{photo.title}</p>
-            <p className="text-xs text-neutral-500">
+            <p className="text-xs text-muted-foreground">
               {[photo.series?.name, photo.location].filter(Boolean).join(" · ")}
             </p>
             {extra?.(photo)}
@@ -32,5 +32,5 @@ export function PhotoGrid({ photos, extra }: { photos: Photo[]; extra?: (photo: 
 }
 
 export function EmptyPhotos() {
-  return <p className="rounded border border-dashed border-neutral-300 p-10 text-center text-neutral-500">No photos yet</p>;
+  return <p className="rounded border border-dashed border-border p-10 text-center text-muted-foreground">No photos yet</p>;
 }

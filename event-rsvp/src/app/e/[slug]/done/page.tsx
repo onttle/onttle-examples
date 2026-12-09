@@ -35,8 +35,8 @@ async function Confirmation({ params }: { params: PageProps<"/e/[slug]/done">["p
     // Opened directly, or more than ten minutes later: nothing to confirm and nothing to look up.
     return (
       <>
-        <h1 className="text-2xl font-bold">No RSVP to show</h1>
-        <p className="mt-2 text-neutral-600 dark:text-neutral-400">
+        <h1 className="text-2xl font-bold tracking-tight">No RSVP to show</h1>
+        <p className="mt-2 text-muted-foreground">
           This page only shows right after you RSVP. Your details are not kept in the browser.
         </p>
         <Link href={`/e/${event.slug}`} className="mt-6 inline-block underline">
@@ -48,23 +48,23 @@ async function Confirmation({ params }: { params: PageProps<"/e/[slug]/done">["p
 
   return (
     <>
-      <h1 className="text-2xl font-bold">{done.overLimit ? `Almost, ${done.name}` : `You're in, ${done.name}`}</h1>
+      <h1 className="text-2xl font-bold tracking-tight">{done.overLimit ? `Almost, ${done.name}` : `You're in, ${done.name}`}</h1>
       {done.overLimit ? (
         <p className="mt-2 rounded-md bg-amber-50 px-3 py-2 text-sm text-amber-900 dark:bg-amber-950 dark:text-amber-200">
           Someone took the last seat at the same moment. Your RSVP was saved beyond the seat limit, so it is not
           a confirmed seat: the organizer will get in touch if one frees up.
         </p>
       ) : (
-        <p className="mt-2 text-neutral-600 dark:text-neutral-400">Your seat is saved. See you there.</p>
+        <p className="mt-2 text-muted-foreground">Your seat is saved. See you there.</p>
       )}
-      <dl className="mt-6 rounded-lg border border-neutral-200 p-4 text-sm dark:border-neutral-800">
+      <dl className="mt-6 rounded-lg border border-border p-4 text-sm">
         <dt className="font-medium">{event.title}</dt>
-        <dd className="mt-1 text-neutral-600 dark:text-neutral-400">
+        <dd className="mt-1 text-muted-foreground">
           {formatWhen(event.startsAt)}
           {event.venue && ` · ${event.venue}`}
         </dd>
       </dl>
-      <p className="mt-4 text-xs text-neutral-500">
+      <p className="mt-4 text-xs text-muted-foreground">
         This is a demo: no confirmation e-mail is sent, and entries are deleted periodically.
       </p>
       <Link href="/" className="mt-8 inline-block text-sm hover:underline">
@@ -76,7 +76,7 @@ async function Confirmation({ params }: { params: PageProps<"/e/[slug]/done">["p
 
 export default function DonePage(props: PageProps<"/e/[slug]/done">) {
   return (
-    <Suspense fallback={<p className="text-neutral-500">Loading…</p>}>
+    <Suspense fallback={<p className="text-muted-foreground">Loading…</p>}>
       <Confirmation params={props.params} />
     </Suspense>
   );

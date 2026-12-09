@@ -6,35 +6,59 @@
 <title>Onttle Examples</title>
 <meta name="description" content="Example websites that use Onttle as a headless CMS">
 <style>
-  :root { color-scheme: light dark; --fg: #171717; --muted: #737373; --line: #e5e5e5; --bg: #fff; }
-  @media (prefers-color-scheme: dark) { :root { --fg: #ededed; --muted: #a3a3a3; --line: #262626; --bg: #0a0a0a; } }
-  body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.6 system-ui, -apple-system, "Apple SD Gothic Neo", sans-serif; }
-  main { max-width: 42rem; margin: 0 auto; padding: 4rem 1rem; }
-  h1 { font-size: 1.75rem; margin: 0 0 .5rem; }
-  p { color: var(--muted); margin: 0 0 2rem; }
-  ul { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--line); }
-  li { border-bottom: 1px solid var(--line); }
-  a { display: block; padding: 1rem 0; color: inherit; text-decoration: none; }
-  a:hover strong { text-decoration: underline; }
-  span { display: block; color: var(--muted); font-size: .9rem; }
-  footer { margin-top: 3rem; font-size: .9rem; color: var(--muted); }
-  footer a { display: inline; padding: 0; text-decoration: underline; }
+  @import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css");
+  /* Design tokens from onttle.com (apps/web): neutral palette, Pretendard, square corners */
+  :root { color-scheme: light dark; --fg: oklch(0.145 0 0); --muted: oklch(0.556 0 0); --line: oklch(0.922 0 0); --bg: oklch(1 0 0); --card-hover: oklch(0.97 0 0); }
+  @media (prefers-color-scheme: dark) { :root { --fg: oklch(0.985 0 0); --muted: oklch(0.708 0 0); --line: oklch(1 0 0 / 10%); --bg: oklch(0.145 0 0); --card-hover: oklch(0.205 0 0); } }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 14px/1.6 "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, system-ui, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif; -webkit-font-smoothing: antialiased; word-break: keep-all; }
+  a { color: inherit; }
+  header { position: sticky; top: 0; z-index: 10; border-bottom: 1px solid var(--line); background: color-mix(in oklab, var(--bg) 80%, transparent); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+  .bar { max-width: 72rem; height: 3.5rem; margin: 0 auto; padding: 0 1rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+  .brand { display: flex; align-items: center; gap: .75rem; text-decoration: none; }
+  .logo { height: .75rem; width: auto; }
+  .brand small { font-size: .75rem; color: var(--muted); border-left: 1px solid var(--line); padding-left: .75rem; }
+  .bar nav a { font-size: .75rem; font-weight: 500; color: var(--muted); text-decoration: none; transition: color .15s; }
+  .bar nav a:hover { color: var(--fg); }
+  main { max-width: 72rem; margin: 0 auto; padding: 4rem 1rem 5rem; }
+  .eyebrow { font-size: .75rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+  h1 { font-size: clamp(1.75rem, 4vw, 2.25rem); font-weight: 700; letter-spacing: -.025em; line-height: 1.2; margin: .75rem 0; }
+  .lead { max-width: 42rem; font-size: .875rem; line-height: 1.7; color: var(--muted); margin: 0 0 2.5rem; }
+  .lead a { text-decoration: underline; text-underline-offset: 4px; }
+  ul { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr)); gap: 1rem; }
+  li a { display: flex; flex-direction: column; gap: .5rem; height: 100%; padding: 1.5rem; text-decoration: none; box-shadow: 0 0 0 1px color-mix(in oklab, var(--fg) 10%, transparent); transition: background-color .15s; }
+  li a:hover { background: var(--card-hover); }
+  strong { font-size: .875rem; font-weight: 600; }
+  li span { flex: 1; font-size: .75rem; line-height: 1.7; color: var(--muted); }
+  em { font-style: normal; font-size: .75rem; font-weight: 500; }
+  footer { border-top: 1px solid var(--line); }
+  footer div { max-width: 72rem; margin: 0 auto; padding: 2rem 1rem; font-size: .75rem; color: var(--muted); }
+  footer a { text-decoration: underline; text-underline-offset: 4px; }
 </style>
 </head>
 <body>
+<header>
+  <div class="bar">
+    <a class="brand" href="https://onttle.com"><svg class="logo" role="img" aria-label="Onttle" dark:invert`} viewBox="0 0 644 148" fill="none" xmlns="http://www.w3.org/2000/svg"><mask id="mask0_2_48" style="mask-type:luminance" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="148"><path d="M127.162 0L0 0L0 147.672L127.162 147.672L127.162 0Z" fill="white" /></mask><g mask="url(#mask0_2_48)"><path d="M111.267 54.2651C111.265 47.7485 107.868 41.7073 102.309 38.3385L73.1678 20.6756C67.2734 17.1042 59.8885 17.1043 53.9941 20.6756L24.8529 38.3385C19.2942 41.7076 15.8964 47.7486 15.8952 54.2651L15.8952 93.3878C15.8965 99.9049 19.2945 105.946 24.8529 109.314L54.019 126.986C59.9045 130.552 67.2764 130.559 73.1678 127.002L102.284 109.422L103.302 108.766C108.271 105.305 111.267 99.6007 111.267 93.4791V54.2651ZM127.162 93.4791C127.162 105.604 120.827 116.839 110.472 123.089L110.48 123.097L81.3637 140.677C70.4235 147.282 56.7365 147.267 45.8064 140.644L16.6403 122.973C6.3144 116.717 0.00122654 105.492 0 93.3878L0 54.2651C0.00111803 42.1606 6.3147 30.9369 16.6403 24.6801L45.7816 7.02543C56.7284 0.392852 70.4335 0.392765 81.3803 7.02543L110.522 24.6801C120.847 30.9367 127.161 42.1608 127.162 54.2651V93.4791Z" fill="currentColor" /></g><path d="M597.688 147.4C588.354 147.4 580.088 145.267 572.888 141C565.821 136.6 560.221 130.533 556.087 122.8C551.954 114.933 549.888 105.8 549.888 95.4C549.888 85 551.888 75.9334 555.888 68.2C560.021 60.3334 565.688 54.2667 572.888 50C580.088 45.6 588.487 43.4 598.087 43.4C607.687 43.4 615.887 45.6 622.688 50C629.488 54.2667 634.688 59.9334 638.288 67C641.888 74.0667 643.688 81.6667 643.688 89.8C643.688 91.2667 643.621 92.7334 643.488 94.2C643.488 95.6667 643.488 97.3334 643.488 99.2H566.487C566.887 106.533 568.554 112.667 571.487 117.6C574.554 122.4 578.354 126 582.888 128.4C587.554 130.8 592.487 132 597.688 132C605.021 132 610.754 130.467 614.888 127.4C619.021 124.333 622.154 120.067 624.288 114.6H640.888C638.621 123.8 633.887 131.6 626.688 138C619.488 144.267 609.821 147.4 597.688 147.4ZM597.688 58.4C589.954 58.4 583.154 60.7334 577.288 65.4C571.554 70.0667 568.021 76.6 566.688 85H627.087C626.554 76.7334 623.554 70.2667 618.087 65.6C612.754 60.8 605.954 58.4 597.688 58.4Z" fill="currentColor" /><path d="M451.766 145V130.6H485.566V20.4C485.566 17.0667 483.899 15.4 480.566 15.4H455.366V1H484.566C490.299 1 494.699 2.53334 497.766 5.6C500.832 8.66667 502.366 13.0667 502.366 18.8V130.6H536.166V145H451.766Z" fill="currentColor" /><path d="M407.244 145C398.177 145 391.044 142.8 385.844 138.4C380.644 134 378.044 126.067 378.044 114.6V60.2H352.844V45.8H367.844C374.644 45.8 378.577 42.4667 379.644 35.8L382.444 20.4H394.844V45.8H434.444V60.2H394.844V114.6C394.844 120.2 396.11 124.133 398.644 126.4C401.31 128.667 405.844 129.8 412.244 129.8H434.444V145H407.244Z" fill="currentColor" /><path d="M307.322 145C298.255 145 291.122 142.8 285.922 138.4C280.722 134 278.122 126.067 278.122 114.6V60.2H252.922V45.8H267.922C274.722 45.8 278.655 42.4667 279.722 35.8L282.522 20.4H294.922V45.8H334.522V60.2H294.922V114.6C294.922 120.2 296.189 124.133 298.722 126.4C301.389 128.667 305.922 129.8 312.322 129.8H334.522V145H307.322Z" fill="currentColor" /><path d="M154.6 145V45.8H168.6L170.4 60.8H171.4C174.067 56 178.267 51.9334 184 48.6C189.733 45.1334 196.333 43.4 203.8 43.4C215.933 43.4 225 47 231 54.2C237.133 61.4 240.2 71.8 240.2 85.4V145H223.4V87.4C223.4 78.6 221.467 71.7334 217.6 66.8C213.733 61.7334 207.733 59.2 199.6 59.2C191.733 59.2 185.067 61.9334 179.6 67.4C174.133 72.7334 171.4 80.4667 171.4 90.6V145H154.6Z" fill="currentColor" /></svg><small>Examples</small></a>
+    <nav><a href="https://onttle.com/docs">Docs</a></nav>
+  </div>
+</header>
 <main>
-  <h1>Onttle Examples</h1>
-  <p>Example websites that use <a href="https://onttle.com" style="display:inline;padding:0;text-decoration:underline">Onttle</a> as a headless CMS.</p>
+  <p class="eyebrow">Onttle Examples</p>
+  <h1>Example websites built on Onttle</h1>
+  <p class="lead">Each example is a Next.js app that uses <a href="https://onttle.com">Onttle</a> as a headless CMS. Open one to see it running, or read its source to see how it calls the API.</p>
   <ul>
-    <li><a href="/blog"><strong>blog</strong><span>A tech blog built on Onttle (list, detail, tags, BM25 search)</span></a></li>
-    <li><a href="/help-center"><strong>help-center</strong><span>An AI help center built on Onttle (FAQs, semantic search, AI answers with sources)</span></a></li>
-    <li><a href="/i18n-landing"><strong>i18n-landing</strong><span>A Korean and English landing page built on Onttle (translations, variables, localized columns)</span></a></li>
-    <li><a href="/feedback-board"><strong>feedback-board</strong><span>A members-only feedback board built on Onttle (sign-up, e-mail verification, permission rules, member writes)</span></a></li>
-    <li><a href="/event-rsvp"><strong>event-rsvp</strong><span>A login-free meetup RSVP page built on Onttle (REFERENCE column, webhook, secret-key-only table, seat limit)</span></a></li>
-    <li><a href="/photo-portfolio"><strong>photo-portfolio</strong><span>A photo portfolio built on Onttle (OCR and AI file descriptions as alt text and tags, thumbnail presets, semantic search over file descriptions)</span></a></li>
-    <li><a href="/shop-homepage"><strong>shop-homepage</strong><span>A mobile-first bakery homepage template where the owner edits menu, sold-out items, hours, and notices in Onttle — variables, categories, date-range filters, and ISR.</span></a></li>
+      <li><a href="/blog"><strong>blog</strong><span>A tech blog built on Onttle (list, detail, tags, BM25 search)</span><em>example.onttle.com/blog &rarr;</em></a></li>
+      <li><a href="/help-center"><strong>help-center</strong><span>An AI help center built on Onttle (FAQs, semantic search, AI answers with sources)</span><em>example.onttle.com/help-center &rarr;</em></a></li>
+      <li><a href="/i18n-landing"><strong>i18n-landing</strong><span>A Korean and English landing page built on Onttle (translations, variables, localized columns)</span><em>example.onttle.com/i18n-landing &rarr;</em></a></li>
+      <li><a href="/feedback-board"><strong>feedback-board</strong><span>A members-only feedback board built on Onttle (sign-up, e-mail verification, permission rules, member writes)</span><em>example.onttle.com/feedback-board &rarr;</em></a></li>
+      <li><a href="/event-rsvp"><strong>event-rsvp</strong><span>A login-free meetup RSVP page built on Onttle (REFERENCE column, webhook, secret-key-only table, seat limit)</span><em>example.onttle.com/event-rsvp &rarr;</em></a></li>
+      <li><a href="/photo-portfolio"><strong>photo-portfolio</strong><span>A photo portfolio built on Onttle (OCR and AI file descriptions as alt text and tags, thumbnail presets, semantic search over file descriptions)</span><em>example.onttle.com/photo-portfolio &rarr;</em></a></li>
+      <li><a href="/shop-homepage"><strong>shop-homepage</strong><span>A mobile-first bakery homepage template where the owner edits menu, sold-out items, hours, and notices in Onttle — variables, categories, date-range filters, and ISR.</span><em>example.onttle.com/shop-homepage &rarr;</em></a></li>
   </ul>
-  <footer>Source: <a href="https://github.com/onttle/onttle-examples">github.com/onttle/onttle-examples</a></footer>
 </main>
+<footer>
+  <div>Source: <a href="https://github.com/onttle/onttle-examples">github.com/onttle/onttle-examples</a></div>
+</footer>
 </body>
 </html>

@@ -10,7 +10,7 @@ const FORMAT_STYLE: Record<string, string> = {
 export function FormatBadge({ format }: { format: Category | null }) {
   if (!format) return null;
   return (
-    <span className={`rounded px-2 py-0.5 text-xs ${FORMAT_STYLE[format.name] ?? "bg-neutral-100 dark:bg-neutral-800"}`}>
+    <span className={`rounded px-2 py-0.5 text-xs ${FORMAT_STYLE[format.name] ?? "bg-muted"}`}>
       {format.name}
     </span>
   );
@@ -38,15 +38,15 @@ export function Seats({ taken, capacity }: { taken: number; capacity: number }) 
   return (
     <div>
       <div className="flex items-baseline justify-between text-sm">
-        <span className={full ? "font-semibold text-rose-700 dark:text-rose-400" : "font-medium"}>
+        <span className={full ? "font-semibold text-destructive" : "font-medium"}>
           {full ? "Full" : `${left} ${left === 1 ? "seat" : "seats"} left`}
         </span>
-        <span className="text-xs text-neutral-500">
+        <span className="text-xs text-muted-foreground">
           {Math.min(taken, capacity)} / {capacity}
         </span>
       </div>
       <div
-        className="mt-1 h-1.5 overflow-hidden rounded-full bg-neutral-200 dark:bg-neutral-800"
+        className="mt-1 h-1.5 overflow-hidden rounded-full bg-muted"
         role="progressbar"
         aria-label="Seats taken"
         aria-valuemin={0}

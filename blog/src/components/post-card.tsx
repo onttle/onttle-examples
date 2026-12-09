@@ -14,12 +14,12 @@ export function PostCard({ post }: { post: Post }) {
             alt=""
             width={240}
             height={135}
-            className="aspect-video w-full rounded-md border border-neutral-200 object-cover sm:w-48 dark:border-neutral-800"
+            className="aspect-video w-full rounded-md border border-border object-cover sm:w-48"
           />
         </Link>
       )}
       <div className="min-w-0">
-        <time className="text-sm text-neutral-500" dateTime={post.published_at ?? undefined}>
+        <time className="text-sm text-muted-foreground" dateTime={post.published_at ?? undefined}>
           {formatDate(post.published_at)}
         </time>
         <h2 className="mt-1 text-xl font-semibold">
@@ -27,7 +27,7 @@ export function PostCard({ post }: { post: Post }) {
             {post.data.title}
           </Link>
         </h2>
-        {post.data.excerpt && <p className="mt-2 text-neutral-600 dark:text-neutral-400">{post.data.excerpt}</p>}
+        {post.data.excerpt && <p className="mt-2 text-muted-foreground">{post.data.excerpt}</p>}
         <TagLinks tags={post.data.tags} className="mt-3" />
       </div>
     </article>
@@ -35,7 +35,7 @@ export function PostCard({ post }: { post: Post }) {
 }
 
 export function PostList({ posts, empty }: { posts: Post[]; empty: string }) {
-  if (posts.length === 0) return <p className="text-neutral-500">{empty}</p>;
+  if (posts.length === 0) return <p className="text-muted-foreground">{empty}</p>;
   return (
     <ul className="flex flex-col gap-10">
       {posts.map((post) => (

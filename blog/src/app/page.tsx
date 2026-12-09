@@ -10,8 +10,8 @@ async function Tags() {
     <ul className="mb-10 flex flex-wrap gap-2 text-sm">
       {tags.map((t) => (
         <li key={t.name}>
-          <Link href={`/tags/${encodeURIComponent(t.name)}`} className="text-neutral-600 hover:underline dark:text-neutral-400">
-            #{t.name} <span className="text-neutral-400">({t.count})</span>
+          <Link href={`/tags/${encodeURIComponent(t.name)}`} className="text-muted-foreground hover:underline">
+            #{t.name} <span className="text-muted-foreground">({t.count})</span>
           </Link>
         </li>
       ))}
@@ -30,7 +30,7 @@ async function Posts({ searchParams }: { searchParams: PageProps<"/">["searchPar
       {pagination.totalPages > 1 && (
         <nav className="mt-12 flex justify-between text-sm" aria-label="Pagination">
           {page > 1 ? <Link href={page === 2 ? "/" : `/?page=${page - 1}`}>← Newer posts</Link> : <span />}
-          <span className="text-neutral-500">
+          <span className="text-muted-foreground">
             {page} / {pagination.totalPages}
           </span>
           {page < pagination.totalPages ? <Link href={`/?page=${page + 1}`}>Older posts →</Link> : <span />}
@@ -43,11 +43,11 @@ async function Posts({ searchParams }: { searchParams: PageProps<"/">["searchPar
 export default function Home(props: PageProps<"/">) {
   return (
     <>
-      <h1 className="mb-6 text-3xl font-bold">Latest posts</h1>
+      <h1 className="mb-6 text-3xl font-bold tracking-tight">Latest posts</h1>
       <Suspense>
         <Tags />
       </Suspense>
-      <Suspense fallback={<p className="text-neutral-500">Loading…</p>}>
+      <Suspense fallback={<p className="text-muted-foreground">Loading…</p>}>
         <Posts searchParams={props.searchParams} />
       </Suspense>
     </>

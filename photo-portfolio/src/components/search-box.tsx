@@ -12,10 +12,10 @@ export function SearchBox({ q = "", mode = "semantic" }: { q?: string; mode?: "s
         maxLength={MAX_QUERY}
         placeholder="Search by sentence: a rainy alley at night"
         aria-label="Search photos"
-        className="min-w-0 flex-1 rounded border border-neutral-300 px-3 py-1.5 text-sm focus:border-neutral-900 focus:outline-none"
+        className="min-w-0 flex-1 rounded border border-border px-3 py-1.5 text-sm focus:border-foreground focus:outline-none"
       />
       {mode === "keyword" && <input type="hidden" name="mode" value="keyword" />}
-      <button type="submit" className="rounded bg-neutral-900 px-3 py-1.5 text-sm text-white">
+      <button type="submit" className="rounded bg-primary px-3 py-1.5 text-sm text-primary-foreground transition-colors hover:bg-primary/80 font-medium">
         Search
       </button>
     </Form>

@@ -29,16 +29,16 @@ async function FaqBody({ params }: { params: PageProps<"/faq/[slug]">["params"] 
   const keywords = faq.data.keywords ?? [];
   return (
     <article>
-      <p className="text-sm text-neutral-500">{topicLabel(faq.data.topic?.name)}</p>
-      <h1 className="mt-2 text-2xl font-bold leading-snug sm:text-3xl">{faq.data.question}</h1>
+      <p className="text-sm text-muted-foreground">{topicLabel(faq.data.topic?.name)}</p>
+      <h1 className="mt-2 text-2xl font-bold leading-snug sm:text-3xl tracking-tight">{faq.data.question}</h1>
       {/* answer is Markdown stored in a TEXT column. Raw HTML is not rendered */}
       <div className="prose prose-neutral mt-8 max-w-none dark:prose-invert">
         <ReactMarkdown remarkPlugins={[remarkGfm]}>{faq.data.answer ?? ""}</ReactMarkdown>
       </div>
       {keywords.length > 0 && (
-        <ul className="mt-8 flex flex-wrap gap-2 text-sm text-neutral-500">
+        <ul className="mt-8 flex flex-wrap gap-2 text-sm text-muted-foreground">
           {keywords.map((k) => (
-            <li key={k} className="rounded bg-neutral-100 px-2 py-0.5 dark:bg-neutral-800">
+            <li key={k} className="rounded bg-muted px-2 py-0.5">
               {k}
             </li>
           ))}
@@ -51,7 +51,7 @@ async function FaqBody({ params }: { params: PageProps<"/faq/[slug]">["params"] 
 export default function FaqPage(props: PageProps<"/faq/[slug]">) {
   return (
     <>
-      <Suspense fallback={<p className="text-neutral-500">Loading…</p>}>
+      <Suspense fallback={<p className="text-muted-foreground">Loading…</p>}>
         <FaqBody params={props.params} />
       </Suspense>
       <div className="mt-16 flex justify-between text-sm">

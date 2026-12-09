@@ -2,7 +2,12 @@ import type { Metadata } from "next";
 import Form from "next/form";
 import Link from "next/link";
 import { SourceLink } from "@/components/source-link";
+import { Geist_Mono } from "next/font/google";
+// Same fonts as onttle.com: Pretendard for text, Geist Mono for code
+import "pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css";
 import "./globals.css";
+
+const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"] });
 
 // Includes the basePath (e.g. https://example.onttle.com/help-center)
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000/help-center";
@@ -15,9 +20,9 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className="h-full antialiased">
-      <body className="flex min-h-full flex-col">
-        <header className="border-b border-neutral-200 dark:border-neutral-800">
+    <html lang="en" className={`${geistMono.variable} h-full antialiased`}>
+      <body className="flex min-h-full flex-col font-sans">
+        <header className="sticky top-0 z-40 border-b border-border bg-background/80 backdrop-blur-md">
           <div className="mx-auto max-w-3xl px-4 py-4">
             <Link href="/" className="font-semibold">
               Noteforge Help Center
@@ -29,12 +34,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
                   name="q"
                   placeholder="Search for help"
                   aria-label="Search FAQs"
-                  className="w-full rounded-md border border-neutral-300 bg-transparent px-3 py-2 text-sm dark:border-neutral-700"
+                  className="w-full rounded-md border border-input bg-transparent px-3 py-2 text-sm focus:border-ring focus:outline-none"
                 />
               </Form>
               <Link
                 href="/ask"
-                className="rounded-md bg-neutral-900 px-4 py-2 text-center text-sm text-white dark:bg-neutral-100 dark:text-neutral-900"
+                className="rounded-md bg-primary px-4 py-2 text-center text-sm text-primary-foreground transition-colors hover:bg-primary/80 font-medium"
               >
                 Ask AI
               </Link>
@@ -42,7 +47,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           </div>
         </header>
         <main className="mx-auto w-full max-w-3xl flex-1 px-4 py-10">{children}</main>
-        <footer className="mx-auto w-full max-w-3xl px-4 pt-8 pb-16 text-sm text-neutral-500">
+        <footer className="mx-auto mt-10 w-full max-w-3xl border-t border-border px-4 pt-8 pb-16 text-xs/relaxed text-muted-foreground">
           Noteforge is a fictional service for this example. FAQs and AI answers are managed in{" "}
           <a href="https://onttle.com" className="underline">
             Onttle

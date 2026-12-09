@@ -34,7 +34,7 @@ async function Result({ searchParams }: { searchParams: PageProps<"/verify">["se
   return (
     <>
       <p>Your e-mail is verified. You can log in and post now.</p>
-      <Link href="/login" className="mt-6 inline-block rounded-md bg-neutral-900 px-4 py-2 text-sm text-white dark:bg-neutral-100 dark:text-neutral-900">
+      <Link href="/login" className="mt-6 inline-block rounded-md bg-primary px-4 py-2 text-sm text-primary-foreground transition-colors hover:bg-primary/80 font-medium">
         Log in
       </Link>
     </>
@@ -44,8 +44,8 @@ async function Result({ searchParams }: { searchParams: PageProps<"/verify">["se
 export default function VerifyPage(props: PageProps<"/verify">) {
   return (
     <div className="mx-auto max-w-sm">
-      <h1 className="mb-6 text-2xl font-bold">E-mail verification</h1>
-      <Suspense fallback={<p className="text-neutral-500">Checking the link…</p>}>
+      <h1 className="mb-6 text-2xl font-bold tracking-tight">E-mail verification</h1>
+      <Suspense fallback={<p className="text-muted-foreground">Checking the link…</p>}>
         <Result searchParams={props.searchParams} />
       </Suspense>
     </div>

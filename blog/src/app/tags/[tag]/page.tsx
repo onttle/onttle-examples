@@ -21,8 +21,8 @@ async function TagPosts({ params }: { params: PageProps<"/tags/[tag]">["params"]
   if (posts.length === 0) notFound();
   return (
     <>
-      <h1 className="mb-8 text-3xl font-bold">
-        #{tag} <span className="text-lg font-normal text-neutral-500">{posts.length === 1 ? "1 post" : `${posts.length} posts`}</span>
+      <h1 className="mb-8 text-3xl font-bold tracking-tight">
+        #{tag} <span className="text-lg font-normal text-muted-foreground">{posts.length === 1 ? "1 post" : `${posts.length} posts`}</span>
       </h1>
       <PostList posts={posts} empty="" />
     </>
@@ -31,7 +31,7 @@ async function TagPosts({ params }: { params: PageProps<"/tags/[tag]">["params"]
 
 export default function TagPage(props: PageProps<"/tags/[tag]">) {
   return (
-    <Suspense fallback={<p className="text-neutral-500">Loading…</p>}>
+    <Suspense fallback={<p className="text-muted-foreground">Loading…</p>}>
       <TagPosts params={props.params} />
     </Suspense>
   );

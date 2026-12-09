@@ -22,7 +22,7 @@ const ALT_LABEL: Record<AltSource, string> = {
 // Rendered at request time: the signed image URLs live 5 minutes, too short to prerender (see lib/onttle.ts).
 export default function PhotoPage({ params }: PageProps<"/photos/[slug]">) {
   return (
-    <Suspense fallback={<p className="text-neutral-500">Loading…</p>}>
+    <Suspense fallback={<p className="text-muted-foreground">Loading…</p>}>
       <Photo params={params} />
     </Suspense>
   );
@@ -36,13 +36,13 @@ async function Photo({ params }: { params: PageProps<"/photos/[slug]">["params"]
   const { image } = photo;
   return (
     <article>
-      <div className="flex justify-center bg-neutral-100">
+      <div className="flex justify-center bg-muted">
         <PhotoImage photo={photo} sizes="(min-width: 1152px) 1152px, 100vw" priority className="h-auto max-h-[80vh] w-auto" />
       </div>
 
       <div className="mx-auto mt-8 max-w-2xl">
-        <h1 className="text-2xl font-semibold">{photo.title}</h1>
-        <p className="mt-1 text-sm text-neutral-500">
+        <h1 className="text-2xl font-semibold tracking-tight">{photo.title}</h1>
+        <p className="mt-1 text-sm text-muted-foreground">
           {[formatDate(photo.shotAt), photo.location].filter(Boolean).join(" · ")}
           {photo.series && (
             <>
@@ -62,7 +62,7 @@ async function Photo({ params }: { params: PageProps<"/photos/[slug]">["params"]
               <li key={k}>
                 <Link
                   href={`/search?q=${encodeURIComponent(k)}`}
-                  className="rounded-full bg-neutral-100 px-3 py-1 text-xs text-neutral-700 hover:bg-neutral-200"
+                  className="bg-muted px-3 py-1 text-xs text-foreground hover:bg-foreground/10"
                 >
                   #{k}
                 </Link>
@@ -71,20 +71,20 @@ async function Photo({ params }: { params: PageProps<"/photos/[slug]">["params"]
           </ul>
         )}
 
-        <section className="mt-10 rounded border border-neutral-200 p-4 text-sm">
+        <section className="mt-10 rounded border border-border p-4 text-sm">
           <h2 className="font-medium">Alt text for this photo</h2>
-          <p className="mt-1 text-xs text-neutral-500">Source: {ALT_LABEL[photo.altSource]}</p>
-          <p className="mt-2 text-neutral-700">{photo.alt}</p>
+          <p className="mt-1 text-xs text-muted-foreground">Source: {ALT_LABEL[photo.altSource]}</p>
+          <p className="mt-2 text-foreground">{photo.alt}</p>
           {image.descriptionGenerated && photo.altSource !== "ai" && (
             <>
               <h3 className="mt-4 font-medium">AI description (not used)</h3>
-              <p className="mt-1 text-neutral-500">{image.descriptionGenerated}</p>
+              <p className="mt-1 text-muted-foreground">{image.descriptionGenerated}</p>
             </>
           )}
           {image.textVision && (
             <>
               <h3 className="mt-4 font-medium">Text in the photo (OCR)</h3>
-              <p className="mt-1 whitespace-pre-line text-neutral-500">{image.textVision}</p>
+              <p className="mt-1 whitespace-pre-line text-muted-foreground">{image.textVision}</p>
             </>
           )}
         </section>

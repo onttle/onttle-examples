@@ -2,7 +2,12 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { SearchBox } from "@/components/search-box";
 import { SourceLink } from "@/components/source-link";
+import { Geist_Mono } from "next/font/google";
+// Same fonts as onttle.com: Pretendard for text, Geist Mono for code
+import "pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css";
 import "./globals.css";
+
+const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"] });
 
 // Includes the basePath (e.g. https://example.onttle.com/photo-portfolio)
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000/photo-portfolio";
@@ -16,9 +21,9 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className="h-full antialiased">
-      <body className="flex min-h-full flex-col">
-        <header className="border-b border-neutral-200">
+    <html lang="en" className={`${geistMono.variable} h-full antialiased`}>
+      <body className="flex min-h-full flex-col font-sans">
+        <header className="sticky top-0 z-40 border-b border-border bg-background/80 backdrop-blur-md">
           <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 py-4">
             <Link href="/" className="text-lg font-semibold tracking-tight">
               Seo-ha Yun Photography
@@ -27,7 +32,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           </div>
         </header>
         <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-10">{children}</main>
-        <footer className="mx-auto w-full max-w-6xl px-4 pt-8 pb-16 text-sm text-neutral-500">
+        <footer className="mx-auto mt-10 w-full max-w-6xl border-t border-border px-4 pt-8 pb-16 text-xs/relaxed text-muted-foreground">
           Seo-ha Yun is a photographer made up for this example, and the place names point to no specific place. The photo
           descriptions and keywords were written by{" "}
           <a href="https://onttle.com" className="underline">

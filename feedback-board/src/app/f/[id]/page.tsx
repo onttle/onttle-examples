@@ -27,7 +27,7 @@ async function OwnerActions({ id }: { id: string }) {
   const session = await readSession();
   if (!session.signedIn) return null;
   return (
-    <div className="mt-8 flex items-start gap-6 border-t border-neutral-200 pt-4 dark:border-neutral-800">
+    <div className="mt-8 flex items-start gap-6 border-t border-border pt-4">
       <Link href={`/f/${id}/edit`} className="text-sm hover:underline">
         Edit
       </Link>
@@ -44,8 +44,8 @@ async function FeedbackBody({ params }: { params: PageProps<"/f/[id]">["params"]
   return (
     <article>
       <Badges kind={row.data.kind} progress={row.data.progress} />
-      <h1 className="mt-3 text-2xl font-bold leading-snug">{row.data.title}</h1>
-      <p className="mt-2 text-sm text-neutral-500">
+      <h1 className="mt-3 text-2xl font-bold leading-snug tracking-tight">{row.data.title}</h1>
+      <p className="mt-2 text-sm text-muted-foreground">
         {row.data.author_name || "Member"} · {formatDate(row.created_at)}
         {row.updated_at && row.updated_at !== row.created_at ? " · edited" : ""}
       </p>
@@ -60,7 +60,7 @@ async function FeedbackBody({ params }: { params: PageProps<"/f/[id]">["params"]
 export default function FeedbackPage(props: PageProps<"/f/[id]">) {
   return (
     <>
-      <Suspense fallback={<p className="text-neutral-500">Loading…</p>}>
+      <Suspense fallback={<p className="text-muted-foreground">Loading…</p>}>
         <FeedbackBody params={props.params} />
       </Suspense>
       <Link href="/" className="mt-12 inline-block text-sm hover:underline">

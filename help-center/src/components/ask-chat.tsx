@@ -72,15 +72,15 @@ export function AskChat({ initialQuestion }: { initialQuestion: string }) {
         {turns.map((turn, i) => (
           <li key={i} className={turn.role === "user" ? "flex justify-end" : ""}>
             {turn.role === "user" && (
-              <p className="max-w-[85%] whitespace-pre-wrap rounded-2xl bg-neutral-900 px-4 py-2 text-white dark:bg-neutral-100 dark:text-neutral-900">
+              <p className="max-w-[85%] whitespace-pre-wrap rounded-2xl bg-primary px-4 py-2 text-primary-foreground">
                 {turn.text}
               </p>
             )}
             {turn.role === "assistant" && <Answer text={turn.text} sources={turn.sources} />}
-            {turn.role === "error" && <p className="text-sm text-red-600 dark:text-red-400">{turn.text}</p>}
+            {turn.role === "error" && <p className="text-sm text-destructive">{turn.text}</p>}
           </li>
         ))}
-        {pending && <li className="text-sm text-neutral-500">Looking through the FAQs and writing an answer…</li>}
+        {pending && <li className="text-sm text-muted-foreground">Looking through the FAQs and writing an answer…</li>}
       </ol>
 
       <form onSubmit={onSubmit} className="mt-8">
@@ -97,10 +97,10 @@ export function AskChat({ initialQuestion }: { initialQuestion: string }) {
           disabled={exhausted}
           placeholder={exhausted ? "Please start a new chat" : "e.g. How long do I have to get a refund?"}
           aria-label="Question"
-          className="w-full resize-none rounded-md border border-neutral-300 bg-transparent px-3 py-2 dark:border-neutral-700"
+          className="w-full resize-none rounded-md border border-input bg-transparent px-3 py-2 focus:border-ring focus:outline-none"
         />
         <div className="mt-2 flex items-center justify-between gap-4 text-sm">
-          <span className="text-neutral-500">
+          <span className="text-muted-foreground">
             {turnsLeft !== null && `${turnsLeft} ${turnsLeft === 1 ? "question" : "questions"} left`}
             {turns.length > 0 && (
               <button type="button" onClick={reset} className="ml-3 underline">
@@ -110,7 +110,7 @@ export function AskChat({ initialQuestion }: { initialQuestion: string }) {
           </span>
           <button
             disabled={pending || exhausted || !input.trim()}
-            className="rounded-md bg-neutral-900 px-4 py-2 text-white disabled:opacity-40 dark:bg-neutral-100 dark:text-neutral-900"
+            className="rounded-md bg-primary px-4 py-2 text-primary-foreground disabled:opacity-40 transition-colors hover:bg-primary/80 font-medium"
           >
             Send
           </button>
@@ -122,26 +122,26 @@ export function AskChat({ initialQuestion }: { initialQuestion: string }) {
 
 function Answer({ text, sources }: { text: string; sources: AskSource[] }) {
   return (
-    <div className="rounded-2xl border border-neutral-200 px-4 py-3 dark:border-neutral-800">
+    <div className="rounded-2xl border border-border px-4 py-3">
       <div className="prose prose-neutral prose-sm max-w-none dark:prose-invert">
         <ReactMarkdown remarkPlugins={[remarkGfm]}>{text}</ReactMarkdown>
       </div>
       {sources.length > 0 ? (
-        <div className="mt-4 border-t border-neutral-200 pt-3 dark:border-neutral-800">
-          <p className="mb-2 text-xs text-neutral-500">Sources</p>
+        <div className="mt-4 border-t border-border pt-3">
+          <p className="mb-2 text-xs text-muted-foreground">Sources</p>
           <ul className="space-y-1 text-sm">
             {sources.map((s) => (
               <li key={s.slug}>
                 <Link href={`/faq/${encodeURIComponent(s.slug)}`} className="hover:underline">
                   {s.question}
                 </Link>
-                {s.score !== null && <span className="ml-2 text-xs text-neutral-400">{s.score.toFixed(2)}</span>}
+                {s.score !== null && <span className="ml-2 text-xs text-muted-foreground">{s.score.toFixed(2)}</span>}
               </li>
             ))}
           </ul>
         </div>
       ) : (
-        <p className="mt-3 text-xs text-neutral-500">
+        <p className="mt-3 text-xs text-muted-foreground">
           No related FAQs found.{" "}
           <Link href="/" className="underline">
             Browse all FAQs
