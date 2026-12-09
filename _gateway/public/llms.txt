@@ -1,0 +1,24 @@
+# Onttle Examples
+
+> Example websites that use Onttle (https://onttle.com), a headless CMS with a REST API, as their backend. Each example is an independent Next.js app; the source is at https://github.com/onttle/onttle-examples.
+
+Each example shows a set of Onttle features in a working site. The README of each example lists the features it uses and how to run it.
+
+## Examples
+
+- [blog](https://example.onttle.com/blog): A tech blog built on Onttle (list, detail, tags, BM25 search)
+- [help-center](https://example.onttle.com/help-center): An AI help center built on Onttle (FAQs, semantic search, AI answers with sources)
+- [i18n-landing](https://example.onttle.com/i18n-landing/en): A Korean and English landing page built on Onttle (translations, variables, localized columns)
+- [feedback-board](https://example.onttle.com/feedback-board): A members-only feedback board built on Onttle (sign-up, e-mail verification, permission rules, member writes)
+- [event-rsvp](https://example.onttle.com/event-rsvp): A login-free meetup RSVP page built on Onttle (REFERENCE column, webhook, secret-key-only table, seat limit)
+- [photo-portfolio](https://example.onttle.com/photo-portfolio): A photo portfolio built on Onttle (OCR and AI file descriptions as alt text and tags, thumbnail presets, semantic search over file descriptions)
+- [shop-homepage](https://example.onttle.com/shop-homepage): A mobile-first bakery homepage where the owner edits menu, sold-out items, hours and notices in Onttle (variables, categories, date-range filters, ISR)
+
+## Source code
+
+- [onttle/onttle-examples on GitHub](https://github.com/onttle/onttle-examples): one folder per example, each with a README and a build log
+
+## Optional
+
+- [Onttle](https://onttle.com): the headless CMS these examples run on
+- [Onttle docs for AI agents](https://onttle.com/llms.txt): product pages and developer docs
