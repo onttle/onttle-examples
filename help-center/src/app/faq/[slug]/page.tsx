@@ -7,6 +7,19 @@ import remarkGfm from "remark-gfm";
 import { getFaq, listFaqs } from "@/lib/onttle";
 import { topicLabel } from "@/lib/topics";
 
+// Public address of this app, basePath included (the same value as `siteUrl` in layout.tsx)
+const SITE_URL = (
+  process.env.NEXT_PUBLIC_SITE_URL ??
+  (process.env.NODE_ENV === "production" ? "https://example.onttle.com/help-center" : "http://localhost:3000/help-center")
+).replace(/\/+$/, "");
+
+/** schema.org structured data. `<` is escaped so that text from the CMS cannot close the script element. */
+function JsonLd({ data }: { data: Record<string, unknown> }) {
+  return (
+    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(data).replace(/</g, "\\u003c") }} />
+  );
+}
+
 export async function generateStaticParams() {
   const faqs = await listFaqs();
   const params = faqs.filter((f) => f.slug).map((f) => ({ slug: f.slug! }));
@@ -29,6 +42,21 @@ async function FaqBody({ params }: { params: PageProps<"/faq/[slug]">["params"] 
   const keywords = faq.data.keywords ?? [];
   return (
     <article>
+      {/* FAQPage structured data: the question and its answer, for search and answer engines */}
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          "@id": `${SITE_URL}/faq/${encodeURIComponent(faq.slug ?? "")}`,
+          mainEntity: [
+            {
+              "@type": "Question",
+              name: faq.data.question,
+              acceptedAnswer: { "@type": "Answer", text: faq.data.answer ?? "" },
+            },
+          ],
+        }}
+      />
       <p className="text-sm text-muted-foreground">{topicLabel(faq.data.topic?.name)}</p>
       <h1 className="mt-2 text-2xl font-bold leading-snug sm:text-3xl tracking-tight">{faq.data.question}</h1>
       {/* answer is Markdown stored in a TEXT column. Raw HTML is not rendered */}

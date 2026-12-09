@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 import { Icon } from "@/components/icon";
-import { isLocale, locales, type Locale } from "@/i18n/locales";
+import { defaultLocale, isLocale, locales, type Locale } from "@/i18n/locales";
 import { getVariables, listFeatures, listPlans, OnttleError } from "@/lib/onttle";
 
 // Includes the basePath (e.g. https://example.onttle.com/i18n-landing)
@@ -35,7 +35,11 @@ export async function generateMetadata({ params }: PageProps<"/[locale]">): Prom
     description: t("hero.subtitle"),
     alternates: {
       canonical: `${siteUrl}/${locale}`,
-      languages: Object.fromEntries(locales.map((l) => [l, `${siteUrl}/${l}`])),
+      // x-default: the page for visitors whose language is neither of the two
+      languages: {
+        ...Object.fromEntries(locales.map((l) => [l, `${siteUrl}/${l}`])),
+        "x-default": `${siteUrl}/${defaultLocale}`,
+      },
     },
   };
 }
