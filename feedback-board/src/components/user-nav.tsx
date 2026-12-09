@@ -12,7 +12,7 @@ export async function UserNav() {
         <Link href="/login" className="hover:underline">
           Log in
         </Link>
-        <Link href="/signup" className="rounded-md bg-neutral-900 px-3 py-1.5 text-white dark:bg-neutral-100 dark:text-neutral-900">
+        <Link href="/signup" className="rounded-md bg-primary px-3 py-1.5 text-primary-foreground transition-colors hover:bg-primary/80 font-medium">
           Sign up
         </Link>
       </nav>
@@ -21,13 +21,13 @@ export async function UserNav() {
 
   return (
     <nav className="flex items-center gap-4 text-sm">
-      <span className="hidden text-neutral-500 sm:inline">{session.name}</span>
+      <span className="hidden text-muted-foreground sm:inline">{session.name}</span>
       <form action={logoutAction}>
         <button type="submit" className="hover:underline">
           Log out
         </button>
       </form>
-      <Link href="/new" className="rounded-md bg-neutral-900 px-3 py-1.5 text-white dark:bg-neutral-100 dark:text-neutral-900">
+      <Link href="/new" className="rounded-md bg-primary px-3 py-1.5 text-primary-foreground transition-colors hover:bg-primary/80 font-medium">
         New feedback
       </Link>
     </nav>

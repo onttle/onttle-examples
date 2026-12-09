@@ -7,7 +7,7 @@ const KIND_STYLE: Record<string, string> = {
   Question: "bg-violet-100 text-violet-800 dark:bg-violet-950 dark:text-violet-300",
 };
 const PROGRESS_STYLE: Record<string, string> = {
-  Pending: "border-neutral-300 text-neutral-600 dark:border-neutral-700 dark:text-neutral-400",
+  Pending: "border-border text-muted-foreground",
   Planned: "border-amber-300 text-amber-700 dark:border-amber-800 dark:text-amber-400",
   Complete: "border-emerald-300 text-emerald-700 dark:border-emerald-800 dark:text-emerald-400",
 };
@@ -16,16 +16,16 @@ export function Badges({ kind, progress }: { kind: Category | null; progress: Ca
   return (
     <span className="flex flex-wrap items-center gap-2 text-xs">
       {kind && (
-        <span className={`rounded px-2 py-0.5 ${KIND_STYLE[kind.name] ?? "bg-neutral-100 dark:bg-neutral-800"}`}>
+        <span className={`rounded px-2 py-0.5 ${KIND_STYLE[kind.name] ?? "bg-muted"}`}>
           {kind.name}
         </span>
       )}
       {progress ? (
-        <span className={`rounded border px-2 py-0.5 ${PROGRESS_STYLE[progress.name] ?? "border-neutral-300"}`}>
+        <span className={`rounded border px-2 py-0.5 ${PROGRESS_STYLE[progress.name] ?? "border-border"}`}>
           {progress.name}
         </span>
       ) : (
-        <span className="rounded border border-dashed border-neutral-300 px-2 py-0.5 text-neutral-500 dark:border-neutral-700">
+        <span className="rounded border border-dashed border-border px-2 py-0.5 text-muted-foreground">
           New
         </span>
       )}

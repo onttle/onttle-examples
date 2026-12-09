@@ -23,7 +23,7 @@ function groupByTopic(faqs: Faq[], topicIds: string[]) {
 
 async function FaqGroups() {
   const [faqs, topics] = await Promise.all([listFaqs(), listTopics()]);
-  if (faqs.length === 0) return <p className="text-neutral-500">No FAQs published yet.</p>;
+  if (faqs.length === 0) return <p className="text-muted-foreground">No FAQs published yet.</p>;
 
   const groups = groupByTopic(
     faqs,
@@ -35,10 +35,10 @@ async function FaqGroups() {
         <details
           key={g.id}
           open={i === 0}
-          className="rounded-lg border border-neutral-200 px-4 py-3 dark:border-neutral-800"
+          className="rounded-lg border border-border px-4 py-3"
         >
           <summary className="cursor-pointer font-semibold">
-            {topicLabel(g.name)} <span className="font-normal text-neutral-400">({g.faqs.length})</span>
+            {topicLabel(g.name)} <span className="font-normal text-muted-foreground">({g.faqs.length})</span>
           </summary>
           <ul className="mt-3 space-y-2">
             {g.faqs.map((faq) => (
@@ -58,12 +58,12 @@ async function FaqGroups() {
 export default function Home() {
   return (
     <>
-      <h1 className="mb-2 text-3xl font-bold">How can we help?</h1>
-      <p className="mb-8 text-neutral-600 dark:text-neutral-400">
+      <h1 className="mb-2 text-3xl font-bold tracking-tight">How can we help?</h1>
+      <p className="mb-8 text-muted-foreground">
         Browse frequently asked questions by topic, or ask the AI if you cannot find your answer. The AI answers from
         these FAQs and shows its sources.
       </p>
-      <Suspense fallback={<p className="text-neutral-500">Loading…</p>}>
+      <Suspense fallback={<p className="text-muted-foreground">Loading…</p>}>
         <FaqGroups />
       </Suspense>
     </>

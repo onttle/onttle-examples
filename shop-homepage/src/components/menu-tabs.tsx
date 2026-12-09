@@ -15,7 +15,7 @@ export function MenuTabs({ categories, items }: { categories: Category[]; items:
   const [active, setActive] = useState(tabs[0]?.id ?? "");
   const shown = active === "other" ? others : items.filter((i) => i.category?.id === active);
 
-  if (!tabs.length) return <p className="text-stone-500">The menu is empty for now.</p>;
+  if (!tabs.length) return <p className="text-muted-foreground">The menu is empty for now.</p>;
 
   return (
     <div>
@@ -27,8 +27,8 @@ export function MenuTabs({ categories, items }: { categories: Category[]; items:
             role="tab"
             aria-selected={active === tab.id}
             onClick={() => setActive(tab.id)}
-            className={`shrink-0 rounded-full px-4 py-2 text-sm font-semibold ${
-              active === tab.id ? "bg-amber-800 text-white" : "bg-stone-100 text-stone-700"
+            className={`shrink-0 px-4 py-2 text-sm font-semibold ${
+              active === tab.id ? "bg-primary text-primary-foreground" : "bg-muted text-foreground"
             }`}
           >
             {tab.name}

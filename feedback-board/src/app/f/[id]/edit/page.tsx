@@ -27,8 +27,8 @@ async function EditForm({ params }: { params: PageProps<"/f/[id]/edit">["params"
 export default function EditPage(props: PageProps<"/f/[id]/edit">) {
   return (
     <>
-      <h1 className="mb-6 text-2xl font-bold">Edit feedback</h1>
-      <Suspense fallback={<p className="text-neutral-500">Loading…</p>}>
+      <h1 className="mb-6 text-2xl font-bold tracking-tight">Edit feedback</h1>
+      <Suspense fallback={<p className="text-muted-foreground">Loading…</p>}>
         <EditForm params={props.params} />
       </Suspense>
     </>

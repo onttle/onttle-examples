@@ -14,7 +14,7 @@ function Section({ title, action, children }: { title: string; action?: React.Re
   return (
     <section className="mt-10">
       <div className="mb-3 flex items-baseline justify-between gap-3">
-        <h2 className="text-xl font-bold text-stone-900">{title}</h2>
+        <h2 className="text-xl font-bold text-foreground">{title}</h2>
         {action}
       </div>
       {children}
@@ -43,7 +43,7 @@ export default async function HomePage() {
   return (
     <>
       {v.holiday_notice && (
-        <p role="status" className="-mx-4 bg-amber-800 px-4 py-2.5 text-center text-sm font-semibold text-white">
+        <p role="status" className="-mx-4 bg-primary px-4 py-2.5 text-center text-sm font-semibold text-primary-foreground">
           {v.holiday_notice}
         </p>
       )}
@@ -54,11 +54,11 @@ export default async function HomePage() {
           <SectionError />
         ) : (
           <>
-            {v.shop_name && <h1 className="text-3xl font-bold tracking-tight text-stone-900">{v.shop_name}</h1>}
-            {v.shop_tagline && <p className="mt-2 text-lg text-stone-600">{v.shop_tagline}</p>}
+            {v.shop_name && <h1 className="text-3xl font-bold tracking-tight text-foreground">{v.shop_name}</h1>}
+            {v.shop_tagline && <p className="mt-2 text-lg text-muted-foreground">{v.shop_tagline}</p>}
             {v.phone && (
               <div className="mt-6 flex">
-                <a href={telHref(v.phone)} className={`${bigButton} bg-amber-800 text-white`}>
+                <a href={telHref(v.phone)} className={`${bigButton} bg-primary text-primary-foreground`}>
                   <span aria-hidden="true">📞</span> Call {v.phone}
                 </a>
               </div>
@@ -70,7 +70,7 @@ export default async function HomePage() {
       <Section
         title="Notices"
         action={
-          <Link href="/notices" className="text-sm font-medium text-amber-800 underline">
+          <Link href="/notices" className="text-sm font-medium text-foreground underline underline-offset-4">
             All notices
           </Link>
         }
@@ -81,7 +81,7 @@ export default async function HomePage() {
       <Section
         title="Our favorites"
         action={
-          <Link href="/menu" className="text-sm font-medium text-amber-800 underline">
+          <Link href="/menu" className="text-sm font-medium text-foreground underline underline-offset-4">
             Full menu
           </Link>
         }
@@ -89,7 +89,7 @@ export default async function HomePage() {
         {signature === null ? (
           <SectionError />
         ) : signature.length === 0 ? (
-          <p className="text-stone-500">Check the full menu for today&apos;s bread.</p>
+          <p className="text-muted-foreground">Check the full menu for today&apos;s bread.</p>
         ) : (
           <div className="grid gap-3 sm:grid-cols-2">
             {signature.slice(0, 4).map((item) => (
@@ -101,7 +101,7 @@ export default async function HomePage() {
 
       <Section title="Opening hours">
         {hours === null ? <SectionError /> : <HoursTable hours={hours} today={today.dayOfWeek} />}
-        {v.hours_note && <p className="mt-3 text-sm text-stone-600">{v.hours_note}</p>}
+        {v.hours_note && <p className="mt-3 text-sm text-muted-foreground">{v.hours_note}</p>}
       </Section>
 
       {(vars === null || visitLines.length > 0 || v.map_url) && (
@@ -113,8 +113,8 @@ export default async function HomePage() {
               <dl className="space-y-3">
                 {visitLines.map((line) => (
                   <div key={line.label}>
-                    <dt className="text-xs font-semibold uppercase tracking-wide text-stone-500">{line.label}</dt>
-                    <dd className="text-stone-900">{line.value}</dd>
+                    <dt className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">{line.label}</dt>
+                    <dd className="text-foreground">{line.value}</dd>
                   </div>
                 ))}
               </dl>
@@ -124,7 +124,7 @@ export default async function HomePage() {
                     href={v.map_url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className={`${bigButton} border border-stone-300 bg-white text-stone-900`}
+                    className={`${bigButton} border border-border bg-background text-foreground`}
                   >
                     <span aria-hidden="true">🗺️</span> Open in Maps
                   </a>

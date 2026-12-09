@@ -31,7 +31,7 @@ async function FeedbackList({ searchParams }: { searchParams: PageProps<"/">["se
   const shown = rows.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE);
 
   const tab = (active: boolean) =>
-    `rounded-full px-3 py-1 ${active ? "bg-neutral-900 text-white dark:bg-neutral-100 dark:text-neutral-900" : "hover:bg-neutral-100 dark:hover:bg-neutral-800"}`;
+    `px-3 py-1 ${active ? "bg-primary text-primary-foreground" : "hover:bg-muted"}`;
 
   return (
     <>
@@ -47,7 +47,7 @@ async function FeedbackList({ searchParams }: { searchParams: PageProps<"/">["se
       </nav>
 
       {shown.length === 0 ? (
-        <div className="mt-10 rounded-lg border border-dashed border-neutral-300 p-10 text-center dark:border-neutral-700">
+        <div className="mt-10 rounded-lg border border-dashed border-border p-10 text-center">
           <p>No feedback here yet.</p>
           <Link href="/new" className="mt-2 inline-block text-sm underline">
             Be the first to leave some
@@ -59,12 +59,12 @@ async function FeedbackList({ searchParams }: { searchParams: PageProps<"/">["se
             <li key={f.id}>
               <Link
                 href={`/f/${f.id}`}
-                className="block rounded-lg border border-neutral-200 p-4 transition hover:border-neutral-400 dark:border-neutral-800 dark:hover:border-neutral-600"
+                className="block rounded-lg border border-border p-4 transition hover:border-foreground/30"
               >
                 <Badges kind={f.data.kind} progress={f.data.progress} />
                 <h2 className="mt-2 font-medium">{f.data.title}</h2>
-                <p className="mt-1 line-clamp-2 text-sm text-neutral-600 dark:text-neutral-400">{f.data.body}</p>
-                <p className="mt-2 text-xs text-neutral-500">
+                <p className="mt-1 line-clamp-2 text-sm text-muted-foreground">{f.data.body}</p>
+                <p className="mt-2 text-xs text-muted-foreground">
                   {f.data.author_name || "Member"} · {formatDate(f.created_at)}
                 </p>
               </Link>
@@ -76,7 +76,7 @@ async function FeedbackList({ searchParams }: { searchParams: PageProps<"/">["se
       {totalPages > 1 && (
         <nav className="mt-8 flex items-center justify-between text-sm" aria-label="Pages">
           {page > 1 ? <Link href={href(kind, page - 1)} className="hover:underline">← Newer</Link> : <span />}
-          <span className="text-neutral-500">
+          <span className="text-muted-foreground">
             {page} / {totalPages}
           </span>
           {page < totalPages ? <Link href={href(kind, page + 1)} className="hover:underline">Older →</Link> : <span />}
@@ -89,12 +89,12 @@ async function FeedbackList({ searchParams }: { searchParams: PageProps<"/">["se
 export default function Home(props: PageProps<"/">) {
   return (
     <>
-      <h1 className="text-2xl font-bold">What should MemoFarm do next?</h1>
-      <p className="mt-2 text-neutral-600 dark:text-neutral-400">
+      <h1 className="text-2xl font-bold tracking-tight">What should MemoFarm do next?</h1>
+      <p className="mt-2 text-muted-foreground">
         Request a feature, report a bug or ask a question. Anyone can read; sign up to post. Only you can edit or
         delete what you wrote.
       </p>
-      <Suspense fallback={<p className="mt-8 text-neutral-500">Loading…</p>}>
+      <Suspense fallback={<p className="mt-8 text-muted-foreground">Loading…</p>}>
         <FeedbackList searchParams={props.searchParams} />
       </Suspense>
     </>

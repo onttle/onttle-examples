@@ -17,7 +17,7 @@ async function Results({ searchParams }: { searchParams: PageProps<"/search">["s
   const other: SearchMode = mode === "semantic" ? "keyword" : "semantic";
 
   if (process.env.SEARCH_DISABLED === "true") {
-    return <p className="mt-8 text-neutral-500">Search is turned off in the demo right now. Browse the photos by series instead.</p>;
+    return <p className="mt-8 text-muted-foreground">Search is turned off in the demo right now. Browse the photos by series instead.</p>;
   }
 
   return (
@@ -25,7 +25,7 @@ async function Results({ searchParams }: { searchParams: PageProps<"/search">["s
       <div className="mt-4">
         <SearchBox q={q} mode={mode} />
       </div>
-      <p className="mt-3 text-sm text-neutral-500">
+      <p className="mt-3 text-sm text-muted-foreground">
         {MODE_LABEL[mode]} ·{" "}
         <Link
           href={`/search?${new URLSearchParams({ q, ...(other === "keyword" ? { mode: "keyword" } : {}) })}`}
@@ -34,7 +34,7 @@ async function Results({ searchParams }: { searchParams: PageProps<"/search">["s
           Same query with {MODE_LABEL[other]}
         </Link>
       </p>
-      {q ? <Hits q={q} mode={mode} /> : <p className="mt-8 text-neutral-500">Search with a sentence, such as “a rainy alley at night”.</p>}
+      {q ? <Hits q={q} mode={mode} /> : <p className="mt-8 text-muted-foreground">Search with a sentence, such as “a rainy alley at night”.</p>}
     </>
   );
 }
@@ -46,16 +46,16 @@ async function Hits({ q, mode }: { q: string; mode: SearchMode }) {
     hits = await searchPhotos(q, mode);
   } catch (e) {
     console.error(e instanceof OnttleError ? e.message : "search failed");
-    return <p className="mt-8 text-neutral-500">Search is not working right now. Please try again in a moment.</p>;
+    return <p className="mt-8 text-muted-foreground">Search is not working right now. Please try again in a moment.</p>;
   }
-  if (hits.length === 0) return <p className="mt-8 text-neutral-500">No photos match “{q}”.</p>;
+  if (hits.length === 0) return <p className="mt-8 text-muted-foreground">No photos match “{q}”.</p>;
 
   const scores = new Map(hits.map((h) => [h.photo.id, h.score]));
   return (
     <div className="mt-8">
       <PhotoGrid
         photos={hits.map((h) => h.photo)}
-        extra={(photo) => <p className="text-xs text-neutral-400">Score {(scores.get(photo.id) ?? 0).toFixed(2)}</p>}
+        extra={(photo) => <p className="text-xs text-muted-foreground">Score {(scores.get(photo.id) ?? 0).toFixed(2)}</p>}
       />
     </div>
   );
@@ -64,11 +64,11 @@ async function Hits({ q, mode }: { q: string; mode: SearchMode }) {
 export default function SearchPage({ searchParams }: PageProps<"/search">) {
   return (
     <>
-      <h1 className="text-2xl font-semibold">Search photos</h1>
-      <p className="mt-2 text-sm text-neutral-600">
+      <h1 className="text-2xl font-semibold tracking-tight">Search photos</h1>
+      <p className="mt-2 text-sm text-muted-foreground">
         Words that are not in a title or tag work too: the description Onttle’s AI wrote at upload is searched as well.
       </p>
-      <Suspense fallback={<p className="mt-8 text-neutral-500">Searching…</p>}>
+      <Suspense fallback={<p className="mt-8 text-muted-foreground">Searching…</p>}>
         <Results searchParams={searchParams} />
       </Suspense>
     </>

@@ -16,7 +16,7 @@ async function Gallery() {
         <section aria-label="Featured photos" className="grid gap-6 md:grid-cols-2">
           {featured.map((photo) => (
             <Link key={photo.id} href={`/photos/${photo.slug}`} className="group block">
-              <div className="aspect-[3/2] overflow-hidden bg-neutral-100">
+              <div className="aspect-[3/2] overflow-hidden bg-muted">
                 <PhotoImage
                   photo={photo}
                   sizes="(min-width: 768px) 50vw, 100vw"
@@ -43,7 +43,7 @@ export default function Home() {
   return (
     <>
       <h1 className="sr-only">Seo-ha Yun photo portfolio</h1>
-      <Suspense fallback={<p className="text-neutral-500">Loading…</p>}>
+      <Suspense fallback={<p className="text-muted-foreground">Loading…</p>}>
         <Gallery />
       </Suspense>
     </>

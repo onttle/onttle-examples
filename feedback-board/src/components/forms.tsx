@@ -12,9 +12,9 @@ import {
 } from "@/app/actions";
 
 export const inputClass =
-  "w-full rounded-md border border-neutral-300 bg-transparent px-3 py-2 text-sm focus:border-neutral-500 focus:outline-none dark:border-neutral-700";
+  "w-full rounded-md border border-input bg-transparent px-3 py-2 text-sm focus:border-ring focus:outline-none";
 const buttonClass =
-  "rounded-md bg-neutral-900 px-4 py-2 text-sm text-white disabled:opacity-50 dark:bg-neutral-100 dark:text-neutral-900";
+  "rounded-md bg-primary px-4 py-2 text-sm text-primary-foreground disabled:opacity-50 transition-colors hover:bg-primary/80 font-medium";
 
 export function Submit({ children, className = buttonClass }: { children: React.ReactNode; className?: string }) {
   const { pending } = useFormStatus();
@@ -28,7 +28,7 @@ export function Submit({ children, className = buttonClass }: { children: React.
 export function Message({ state }: { state: FormState }) {
   if (state.error) {
     return (
-      <p role="alert" className="rounded-md bg-red-50 px-3 py-2 text-sm text-red-700 dark:bg-red-950 dark:text-red-300">
+      <p role="alert" className="rounded-md bg-destructive/10 px-3 py-2 text-sm text-destructive">
         {state.error}
       </p>
     );
@@ -72,7 +72,7 @@ export function SignupForm() {
     return (
       <div className="space-y-4">
         <Message state={state} />
-        <p className="text-sm text-neutral-600 dark:text-neutral-400">
+        <p className="text-sm text-muted-foreground">
           Open the link in the e-mail to activate your account, then log in. No e-mail after a few minutes? Check
           the spam folder or send it again.
         </p>
@@ -93,7 +93,7 @@ export function SignupForm() {
       <Field label="Password (8 characters or more)">
         <input name="password" type="password" required minLength={8} maxLength={128} autoComplete="new-password" className={inputClass} />
       </Field>
-      <label className="flex gap-2 text-sm text-neutral-600 dark:text-neutral-400">
+      <label className="flex gap-2 text-sm text-muted-foreground">
         <input type="checkbox" name="agree" required className="mt-1" />
         <span>
           I understand this is a demo: my e-mail and display name are stored by Onttle to run sign-in, my display
@@ -169,7 +169,7 @@ export function FeedbackForm({
       </Field>
       <div className="flex items-center gap-4">
         <Submit>{submitLabel}</Submit>
-        <Link href={cancelHref} className="text-sm text-neutral-500 hover:underline">
+        <Link href={cancelHref} className="text-sm text-muted-foreground hover:underline">
           Cancel
         </Link>
       </div>
@@ -187,7 +187,7 @@ export function DeleteButton({ id }: { id: string }) {
       }}
       className="space-y-2"
     >
-      <Submit className="text-sm text-red-600 hover:underline disabled:opacity-50 dark:text-red-400">Delete</Submit>
+      <Submit className="text-sm text-destructive hover:underline disabled:opacity-50">Delete</Submit>
       <Message state={state} />
     </form>
   );

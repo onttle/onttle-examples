@@ -7,21 +7,21 @@ function EventCard({ event, taken, past }: { event: MeetupEvent; taken: number; 
   return (
     <Link
       href={`/e/${event.slug}`}
-      className={`block rounded-lg border border-neutral-200 p-4 transition hover:border-neutral-400 dark:border-neutral-800 dark:hover:border-neutral-600 ${past ? "opacity-60" : ""}`}
+      className={`block rounded-lg border border-border p-4 transition hover:border-foreground/30 ${past ? "opacity-60" : ""}`}
     >
-      <div className="flex flex-wrap items-center gap-2 text-xs text-neutral-500">
+      <div className="flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
         <FormatBadge format={event.format} />
         <time dateTime={event.startsAt}>{formatWhen(event.startsAt)}</time>
         {event.venue && <span>· {event.venue}</span>}
       </div>
       <h3 className="mt-2 font-medium">{event.title}</h3>
-      {event.summary && <p className="mt-1 text-sm text-neutral-600 dark:text-neutral-400">{event.summary}</p>}
+      {event.summary && <p className="mt-1 text-sm text-muted-foreground">{event.summary}</p>}
       {!past && (
         <div className="mt-3">
           {event.rsvpOpen ? (
             <Seats taken={taken} capacity={event.capacity} />
           ) : (
-            <p className="text-sm font-medium text-neutral-500">RSVPs closed</p>
+            <p className="text-sm font-medium text-muted-foreground">RSVPs closed</p>
           )}
         </div>
       )}
@@ -36,9 +36,9 @@ async function Schedule() {
   return (
     <>
       <section className="mt-8">
-        <h2 className="text-sm font-semibold uppercase tracking-wide text-neutral-500">Upcoming</h2>
+        <h2 className="text-sm font-semibold uppercase tracking-wide text-muted-foreground">Upcoming</h2>
         {upcoming.length === 0 ? (
-          <p className="mt-4 rounded-lg border border-dashed border-neutral-300 p-10 text-center dark:border-neutral-700">
+          <p className="mt-4 rounded-lg border border-dashed border-border p-10 text-center">
             No upcoming events
           </p>
         ) : (
@@ -54,7 +54,7 @@ async function Schedule() {
 
       {past.length > 0 && (
         <section className="mt-12">
-          <h2 className="text-sm font-semibold uppercase tracking-wide text-neutral-500">Past</h2>
+          <h2 className="text-sm font-semibold uppercase tracking-wide text-muted-foreground">Past</h2>
           <ul className="mt-4 space-y-3">
             {past.map((event) => (
               <li key={event.id}>
@@ -71,11 +71,11 @@ async function Schedule() {
 export default function Home() {
   return (
     <>
-      <h1 className="text-2xl font-bold">Meet other makers, one evening a month</h1>
-      <p className="mt-2 text-neutral-600 dark:text-neutral-400">
+      <h1 className="text-2xl font-bold tracking-tight">Meet other makers, one evening a month</h1>
+      <p className="mt-2 text-muted-foreground">
         Talks, workshops and demo calls for indie developers. Pick an event and save a seat: no account needed.
       </p>
-      <Suspense fallback={<p className="mt-8 text-neutral-500">Loading…</p>}>
+      <Suspense fallback={<p className="mt-8 text-muted-foreground">Loading…</p>}>
         <Schedule />
       </Suspense>
     </>

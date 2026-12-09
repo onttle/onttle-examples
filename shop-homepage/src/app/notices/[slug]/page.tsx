@@ -27,11 +27,11 @@ export default async function NoticePage({ params }: PageProps<"/notices/[slug]"
 
   return (
     <article className="pt-8">
-      <Link href="/notices" className="text-sm font-medium text-amber-800 underline">
+      <Link href="/notices" className="text-sm font-medium text-foreground underline underline-offset-4">
         ← All notices
       </Link>
-      <h1 className="mt-4 text-2xl font-bold text-stone-900">{notice.title}</h1>
-      {dates && <p className="mt-1 text-sm text-stone-500">{dates}</p>}
+      <h1 className="mt-4 text-2xl font-bold text-foreground tracking-tight">{notice.title}</h1>
+      {dates && <p className="mt-1 text-sm text-muted-foreground">{dates}</p>}
       {/* EDITOR column: Onttle returns the body as rendered HTML (body.html), written by the shop in the dashboard. */}
       <div className="notice-body mt-6" dangerouslySetInnerHTML={{ __html: notice.html }} />
     </article>

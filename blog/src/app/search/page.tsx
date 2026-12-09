@@ -19,17 +19,17 @@ async function Results({ searchParams }: { searchParams: PageProps<"/search">["s
           defaultValue={query}
           placeholder="Find posts by keyword"
           aria-label="Search query"
-          className="flex-1 rounded-md border border-neutral-300 bg-transparent px-3 py-2 dark:border-neutral-700"
+          className="flex-1 rounded-md border border-input bg-transparent px-3 py-2 focus:border-ring focus:outline-none"
         />
-        <button className="rounded-md bg-neutral-900 px-4 py-2 text-white dark:bg-neutral-100 dark:text-neutral-900">Search</button>
+        <button className="rounded-md bg-primary px-4 py-2 text-primary-foreground transition-colors hover:bg-primary/80 font-medium">Search</button>
       </Form>
       {query ? (
         <>
-          <p className="mb-8 text-sm text-neutral-500">Results for &ldquo;{query}&rdquo;</p>
+          <p className="mb-8 text-sm text-muted-foreground">Results for &ldquo;{query}&rdquo;</p>
           <PostList posts={await searchPosts(query)} empty="No results. Try a different keyword." />
         </>
       ) : (
-        <p className="text-neutral-500">Enter a search term.</p>
+        <p className="text-muted-foreground">Enter a search term.</p>
       )}
     </>
   );
@@ -38,8 +38,8 @@ async function Results({ searchParams }: { searchParams: PageProps<"/search">["s
 export default function SearchPage(props: PageProps<"/search">) {
   return (
     <>
-      <h1 className="mb-6 text-3xl font-bold">Search</h1>
-      <Suspense fallback={<p className="text-neutral-500">Searching…</p>}>
+      <h1 className="mb-6 text-3xl font-bold tracking-tight">Search</h1>
+      <Suspense fallback={<p className="text-muted-foreground">Searching…</p>}>
         <Results searchParams={props.searchParams} />
       </Suspense>
     </>

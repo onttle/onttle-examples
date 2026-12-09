@@ -12,11 +12,11 @@ async function Form({ searchParams }: { searchParams: PageProps<"/login">["searc
 export default function LoginPage(props: PageProps<"/login">) {
   return (
     <div className="mx-auto max-w-sm">
-      <h1 className="mb-6 text-2xl font-bold">Log in</h1>
+      <h1 className="mb-6 text-2xl font-bold tracking-tight">Log in</h1>
       <Suspense fallback={null}>
         <Form searchParams={props.searchParams} />
       </Suspense>
-      <p className="mt-6 text-sm text-neutral-500">
+      <p className="mt-6 text-sm text-muted-foreground">
         New here?{" "}
         <Link href="/signup" className="underline">
           Create an account

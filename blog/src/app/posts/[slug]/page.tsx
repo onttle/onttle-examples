@@ -30,7 +30,7 @@ export async function generateMetadata({ params }: PageProps<"/posts/[slug]">): 
       title: post.data.title,
       description,
       publishedTime: post.published_at ?? undefined,
-      images: cover ? [cover] : undefined,
+      images: [cover ?? "/og.png"],
     },
   };
 }
@@ -44,11 +44,11 @@ async function PostBody({ params }: { params: PageProps<"/posts/[slug]">["params
   return (
     <article>
       <header className="mb-8">
-        <time className="text-sm text-neutral-500" dateTime={post.published_at ?? undefined}>
+        <time className="text-sm text-muted-foreground" dateTime={post.published_at ?? undefined}>
           {formatDate(post.published_at)}
         </time>
-        <h1 className="mt-2 text-3xl font-bold leading-tight sm:text-4xl">{post.data.title}</h1>
-        {post.data.excerpt && <p className="mt-3 text-lg text-neutral-600 dark:text-neutral-400">{post.data.excerpt}</p>}
+        <h1 className="mt-2 text-3xl font-bold leading-tight sm:text-4xl tracking-tight">{post.data.title}</h1>
+        {post.data.excerpt && <p className="mt-3 text-lg text-muted-foreground">{post.data.excerpt}</p>}
         <TagLinks tags={post.data.tags} className="mt-4" />
       </header>
       {cover && (
@@ -58,7 +58,7 @@ async function PostBody({ params }: { params: PageProps<"/posts/[slug]">["params
           width={post.data.cover_image?.meta.width ?? 1200}
           height={post.data.cover_image?.meta.height ?? 630}
           priority
-          className="mb-10 w-full rounded-lg border border-neutral-200 dark:border-neutral-800"
+          className="mb-10 w-full rounded-lg border border-border"
         />
       )}
       {/* body is Markdown stored in a TEXT column. Raw HTML is not rendered */}
@@ -72,7 +72,7 @@ async function PostBody({ params }: { params: PageProps<"/posts/[slug]">["params
 export default function PostPage(props: PageProps<"/posts/[slug]">) {
   return (
     <>
-      <Suspense fallback={<p className="text-neutral-500">Loading…</p>}>
+      <Suspense fallback={<p className="text-muted-foreground">Loading…</p>}>
         <PostBody params={props.params} />
       </Suspense>
       <p className="mt-16 text-sm">
