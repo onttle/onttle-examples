@@ -14,3 +14,7 @@ Example websites that use [Onttle](https://onttle.com) as a headless CMS and RES
 Every example is deployed at `https://example.onttle.com/<name>`.
 
 - Docs: https://onttle.com/docs
+
+## License
+
+[MIT](LICENSE)

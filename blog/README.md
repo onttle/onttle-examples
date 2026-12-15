@@ -87,3 +87,7 @@ Register this URL and the `Authorization` header as an Onttle webhook, and it is
 ## Not included
 
 Comments, login, view counts, multiple languages, an AI chatbot or embeddings search, a writing UI, automatic OG image generation.
+
+## License
+
+[MIT](LICENSE)
