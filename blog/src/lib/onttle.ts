@@ -199,3 +199,9 @@ export function formatDate(iso: string | null) {
   if (!iso) return "";
   return new Intl.DateTimeFormat("en-US", { dateStyle: "long", timeZone: "Asia/Seoul" }).format(new Date(iso));
 }
+
+/** Reading time in minutes, at about 200 words a minute (never less than 1). */
+export function readingMinutes(body: string | null) {
+  const words = body?.trim().split(/\s+/).length ?? 0;
+  return Math.max(1, Math.round(words / 200));
+}

@@ -12,24 +12,24 @@ async function Results({ searchParams }: { searchParams: PageProps<"/search">["s
 
   return (
     <>
-      <Form action="/search" className="mb-10 flex gap-2">
+      <Form action="/search" className="mb-10 flex max-w-2xl gap-2">
         <input
           type="search"
           name="q"
           defaultValue={query}
           placeholder="Find posts by keyword"
           aria-label="Search query"
-          className="flex-1 rounded-md border border-input bg-transparent px-3 py-2 focus:border-ring focus:outline-none"
+          className="h-11 flex-1 border border-input bg-transparent px-4 placeholder:text-muted-foreground focus:border-ring focus:outline-none"
         />
-        <button className="rounded-md bg-primary px-4 py-2 text-primary-foreground transition-colors hover:bg-primary/80 font-medium">Search</button>
+        <button className="h-11 bg-primary px-5 font-medium text-primary-foreground transition-colors hover:bg-primary/80">Search</button>
       </Form>
       {query ? (
         <>
-          <p className="mb-8 text-sm text-muted-foreground">Results for &ldquo;{query}&rdquo;</p>
+          <p className="mb-8 font-mono text-xs tracking-wide text-muted-foreground uppercase">Results for &ldquo;{query}&rdquo;</p>
           <PostList posts={await searchPosts(query)} empty="No results. Try a different keyword." />
         </>
       ) : (
-        <p className="text-muted-foreground">Enter a search term.</p>
+        <p className="text-muted-foreground">Enter a keyword to search titles and post bodies.</p>
       )}
     </>
   );
@@ -38,7 +38,7 @@ async function Results({ searchParams }: { searchParams: PageProps<"/search">["s
 export default function SearchPage(props: PageProps<"/search">) {
   return (
     <>
-      <h1 className="mb-6 text-3xl font-bold tracking-tight">Search</h1>
+      <h1 className="mb-6 text-4xl font-bold tracking-tight">Search</h1>
       <Suspense fallback={<p className="text-muted-foreground">Searching…</p>}>
         <Results searchParams={props.searchParams} />
       </Suspense>
