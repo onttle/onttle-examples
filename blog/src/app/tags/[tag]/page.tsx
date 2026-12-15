@@ -23,13 +23,13 @@ async function TagPosts({ params }: { params: PageProps<"/tags/[tag]">["params"]
   return (
     <>
       <header className="mb-10 border-b border-border pb-8">
-        <Link href="/" className="text-sm text-muted-foreground transition-colors hover:text-foreground">
+        <Link href="/" className="inline-block py-2 text-sm text-muted-foreground transition-colors hover:text-foreground">
           ← All posts
         </Link>
-        <p className="mt-8 font-mono text-xs tracking-wide text-muted-foreground uppercase">
+        <p className="mt-6 font-mono text-xs tracking-wide text-muted-foreground uppercase">
           Topic · {posts.length === 1 ? "1 post" : `${posts.length} posts`}
         </p>
-        <h1 className="mt-3 text-4xl font-bold tracking-tight">#{tag}</h1>
+        <h1 className="mt-3 text-4xl font-bold tracking-tight break-words">#{tag}</h1>
       </header>
       <PostList posts={posts} empty="" />
     </>

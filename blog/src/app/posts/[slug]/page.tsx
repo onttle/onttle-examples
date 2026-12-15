@@ -76,11 +76,11 @@ async function PostBody({ params }: { params: PageProps<"/posts/[slug]">["params
         }}
       />
       <header className="mx-auto max-w-3xl">
-        <Link href="/" className="text-sm text-muted-foreground transition-colors hover:text-foreground">
+        <Link href="/" className="inline-block py-2 text-sm text-muted-foreground transition-colors hover:text-foreground">
           ← All posts
         </Link>
-        <PostMeta post={post} className="mt-8" />
-        <h1 className="mt-3 text-3xl/tight font-bold tracking-tight text-balance sm:text-5xl/tight">{post.data.title}</h1>
+        <PostMeta post={post} className="mt-6" />
+        <h1 className="mt-3 text-3xl/tight font-bold tracking-tight text-balance break-words sm:text-5xl/tight">{post.data.title}</h1>
         {post.data.excerpt && <p className="mt-4 text-lg/relaxed text-muted-foreground text-pretty">{post.data.excerpt}</p>}
         <TagLinks tags={post.data.tags} className="mt-6" />
       </header>
@@ -115,7 +115,7 @@ async function MorePosts({ params }: { params: PageProps<"/posts/[slug]">["param
 
 function PostSkeleton() {
   return (
-    <div className="mx-auto max-w-3xl animate-pulse" aria-label="Loading post">
+    <div className="mx-auto max-w-3xl animate-pulse motion-reduce:animate-none" aria-label="Loading post">
       <div className="h-3 w-40 bg-muted" />
       <div className="mt-4 h-10 w-4/5 bg-muted" />
       <div className="mt-4 h-5 w-full bg-muted" />

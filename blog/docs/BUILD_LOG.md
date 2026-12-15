@@ -92,6 +92,13 @@ Onttle MCP `onttle_search_docs`, `onttle_get_api_reference`, `onttle_get_openapi
 - API 호출은 바꾸지 않음. `readingMinutes` 표시용 함수만 `src/lib/onttle.ts`에 추가.
 - 로컬 목(mock) API로 `pnpm lint`, `pnpm typecheck`, `pnpm build` 통과, 라이트·다크·모바일 화면 확인.
 
+### 9단계 — Vercel Web Interface Guidelines 점검 (2026-12-16)
+
+- 키보드: 모든 링크·버튼·입력에 `:focus-visible` 테두리, "Skip to content" 링크, 고정 헤더에 가리지 않도록 `scroll-padding-top`.
+- 터치: 모바일 검색 입력 글자 16px(iOS 확대 방지), `touch-action: manipulation`, 태그·페이지 이동·푸터 링크의 누르는 영역 24px 이상.
+- 내용: 자리표시 글자는 `…`로 끝남, 긴 제목 줄바꿈(`break-words`), 날짜·개수에 `tabular-nums`, 브랜드 이름에 `translate="no"`.
+- 기타: `theme-color`(라이트·다크), 스켈레톤은 `prefers-reduced-motion`에서 멈춤, 고정 GitHub 링크는 safe area 반영.
+
 ## 3. 막힌 점과 우회
 
 | 문제 | 우회 |

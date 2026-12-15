@@ -17,11 +17,12 @@ async function Results({ searchParams }: { searchParams: PageProps<"/search">["s
           type="search"
           name="q"
           defaultValue={query}
-          placeholder="Find posts by keyword"
+          placeholder="Find posts by keyword…"
+          autoComplete="off"
           aria-label="Search query"
-          className="h-11 flex-1 border border-input bg-transparent px-4 placeholder:text-muted-foreground focus:border-ring focus:outline-none"
+          className="h-11 min-w-0 flex-1 border border-input bg-transparent px-4 placeholder:text-muted-foreground"
         />
-        <button className="h-11 bg-primary px-5 font-medium text-primary-foreground transition-colors hover:bg-primary/80">Search</button>
+        <button type="submit" className="h-11 bg-primary px-5 font-medium text-primary-foreground transition-colors hover:bg-primary/80">Search</button>
       </Form>
       {query ? (
         <>

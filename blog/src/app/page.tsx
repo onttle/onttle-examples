@@ -13,7 +13,7 @@ async function Tags() {
         <Link
           key={t.name}
           href={`/tags/${encodeURIComponent(t.name)}`}
-          className="border border-border px-2.5 py-1 font-mono text-xs transition-colors hover:border-foreground"
+          className="border border-border px-2.5 py-1.5 font-mono text-xs tabular-nums transition-colors hover:border-foreground"
         >
           #{t.name} <span className="text-muted-foreground">{t.count}</span>
         </Link>
@@ -39,7 +39,7 @@ async function Posts({ searchParams }: { searchParams: PageProps<"/">["searchPar
         </div>
       )}
       {pagination.totalPages > 1 && (
-        <nav className="mt-16 flex items-center justify-between border-t border-border pt-6 text-sm" aria-label="Pagination">
+        <nav className="mt-16 flex items-center justify-between border-t border-border pt-4 text-sm *:py-2" aria-label="Pagination">
           {page > 1 ? (
             <Link href={page === 2 ? "/" : `/?page=${page - 1}`} className="hover:underline">
               ← Newer posts
