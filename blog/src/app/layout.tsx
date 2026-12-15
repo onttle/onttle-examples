@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import Form from "next/form";
 import Link from "next/link";
 import { SourceLink } from "@/components/source-link";
@@ -25,23 +25,37 @@ export const metadata: Metadata = {
   alternates: { types: { "application/rss+xml": "/feed.xml" } },
 };
 
+// Browser UI colour follows the page background in light and dark mode
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
+    { media: "(prefers-color-scheme: dark)", color: "#0a0a0a" },
+  ],
+};
+
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={`${geistMono.variable} h-full antialiased`}>
       <body className="flex min-h-full flex-col font-sans">
+        <a
+          href="#content"
+          className="sr-only focus-visible:not-sr-only focus-visible:fixed focus-visible:top-2 focus-visible:left-2 focus-visible:z-50 focus-visible:bg-foreground focus-visible:px-4 focus-visible:py-2 focus-visible:text-sm focus-visible:text-background"
+        >
+          Skip to content
+        </a>
         <header className="sticky top-0 z-40 border-b border-border bg-background/80 backdrop-blur-md">
           <nav className="mx-auto flex h-14 max-w-5xl items-center gap-6 px-4 sm:px-6">
-            <Link href="/" className="flex items-center gap-2 font-semibold tracking-tight">
+            <Link href="/" translate="no" className="flex h-11 items-center gap-2 font-semibold tracking-tight">
               <span aria-hidden="true" className="size-3 bg-foreground" />
               Onttle Blog
             </Link>
-            <Link href="/" className="hidden text-sm text-muted-foreground transition-colors hover:text-foreground sm:block">
+            <Link href="/" className="hidden py-2 text-sm text-muted-foreground transition-colors hover:text-foreground sm:block">
               Posts
             </Link>
             <Link
               href="/feed.xml"
               prefetch={false}
-              className="hidden text-sm text-muted-foreground transition-colors hover:text-foreground sm:block"
+              className="hidden py-2 text-sm text-muted-foreground transition-colors hover:text-foreground sm:block"
             >
               RSS
             </Link>
@@ -49,18 +63,19 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               <input
                 type="search"
                 name="q"
-                placeholder="Search posts"
+                placeholder="Search posts…"
+                autoComplete="off"
                 aria-label="Search posts"
-                className="h-8 w-full border border-input bg-transparent px-3 text-sm placeholder:text-muted-foreground focus:border-ring focus:outline-none"
+                className="h-9 w-full border border-input bg-transparent px-3 text-base placeholder:text-muted-foreground sm:text-sm"
               />
             </Form>
           </nav>
         </header>
-        <main className="mx-auto w-full max-w-5xl flex-1 px-4 py-10 sm:px-6">{children}</main>
+        <main id="content" className="mx-auto w-full max-w-5xl flex-1 px-4 py-10 sm:px-6">{children}</main>
         <footer className="mt-16 border-t border-border">
           <div className="mx-auto flex max-w-5xl flex-col gap-6 px-4 pt-10 pb-20 text-sm sm:flex-row sm:items-start sm:justify-between sm:px-6">
             <div>
-              <p className="flex items-center gap-2 font-semibold tracking-tight">
+              <p translate="no" className="flex items-center gap-2 font-semibold tracking-tight">
                 <span aria-hidden="true" className="size-3 bg-foreground" />
                 Onttle Blog
               </p>
@@ -72,7 +87,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
                 , a headless CMS with a REST API.
               </p>
             </div>
-            <ul className="flex gap-6 text-muted-foreground">
+            <ul className="flex gap-6 text-muted-foreground *:*:inline-block *:*:py-2">
               <li>
                 <Link href="/" className="hover:text-foreground">
                   Posts

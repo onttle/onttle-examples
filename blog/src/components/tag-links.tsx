@@ -8,7 +8,7 @@ export function TagLinks({ tags, className = "" }: { tags: string[] | null; clas
         <li key={tag}>
           <Link
             href={`/tags/${encodeURIComponent(tag)}`}
-            className="block border border-border px-2 py-0.5 font-mono text-xs text-muted-foreground transition-colors hover:border-foreground hover:text-foreground"
+            className="block border border-border px-2 py-1 font-mono text-xs text-muted-foreground transition-colors hover:border-foreground hover:text-foreground"
           >
             #{tag}
           </Link>
