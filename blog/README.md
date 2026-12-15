@@ -5,9 +5,9 @@ A Next.js tech blog example that uses Onttle as a headless CMS. Posts are writte
 - Demo: https://example.onttle.com/blog
 - Build record: [docs/BUILD_LOG.md](docs/BUILD_LOG.md) (in Korean)
 
-[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fonttle%2Fonttle-examples%2Ftree%2Fmain%2Fblog&env=ONTTLE_PROJECT_ID,ONTTLE_API_KEY,REVALIDATE_SECRET,NEXT_PUBLIC_SITE_URL&envDescription=Onttle%20project%20ID%20and%20secret%20key%2C%20a%20random%20string%20for%20%2Fapi%2Frevalidate%2C%20and%20the%20public%20URL%20including%20%2Fblog&envLink=https%3A%2F%2Fgithub.com%2Fonttle%2Fonttle-examples%2Ftree%2Fmain%2Fblog%23running&project-name=onttle-blog&repository-name=onttle-blog&demo-title=A%20Tech%20Blog%20Built%20on%20Onttle&demo-description=A%20Next.js%20tech%20blog%20that%20reads%20its%20posts%20from%20the%20Onttle%20headless%20CMS&demo-url=https%3A%2F%2Fexample.onttle.com%2Fblog)
+[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fonttle%2Fonttle-examples%2Ftree%2Fmain%2Fblog)
 
-To deploy your own copy, first [prepare an Onttle project](#preparing-the-onttle-project) with the `posts` table, then select the button and enter the [environment variables](#running). The blog is served under `/blog`; `/` redirects there.
+To deploy your own copy, first [prepare an Onttle project](#preparing-the-onttle-project) with the `posts` table, then select the button and add the [environment variables](#running) to the new Vercel project (the first build fails until they are set). The blog is served under `/blog`; `/` redirects there.
 
 ## Screens
 
