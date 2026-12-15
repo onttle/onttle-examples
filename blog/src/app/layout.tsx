@@ -30,27 +30,71 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html lang="en" className={`${geistMono.variable} h-full antialiased`}>
       <body className="flex min-h-full flex-col font-sans">
         <header className="sticky top-0 z-40 border-b border-border bg-background/80 backdrop-blur-md">
-          <nav className="mx-auto flex max-w-3xl items-center justify-between gap-4 px-4 py-4">
-            <Link href="/" className="font-semibold">
+          <nav className="mx-auto flex h-14 max-w-5xl items-center gap-6 px-4 sm:px-6">
+            <Link href="/" className="flex items-center gap-2 font-semibold tracking-tight">
+              <span aria-hidden="true" className="size-3 bg-foreground" />
               Onttle Blog
             </Link>
-            <Form action="/search" className="flex-1 sm:max-w-xs">
+            <Link href="/" className="hidden text-sm text-muted-foreground transition-colors hover:text-foreground sm:block">
+              Posts
+            </Link>
+            <Link
+              href="/feed.xml"
+              prefetch={false}
+              className="hidden text-sm text-muted-foreground transition-colors hover:text-foreground sm:block"
+            >
+              RSS
+            </Link>
+            <Form action="/search" className="ml-auto w-full max-w-44 sm:max-w-60">
               <input
                 type="search"
                 name="q"
-                placeholder="Search"
+                placeholder="Search posts"
                 aria-label="Search posts"
-                className="w-full rounded-md border border-input bg-transparent px-3 py-1.5 text-sm focus:border-ring focus:outline-none"
+                className="h-8 w-full border border-input bg-transparent px-3 text-sm placeholder:text-muted-foreground focus:border-ring focus:outline-none"
               />
             </Form>
           </nav>
         </header>
-        <main className="mx-auto w-full max-w-3xl flex-1 px-4 py-10">{children}</main>
-        <footer className="mx-auto mt-10 w-full max-w-3xl border-t border-border px-4 pt-8 pb-16 text-xs/relaxed text-muted-foreground">
-          Content is managed in <a href="https://onttle.com" className="underline">Onttle</a> ·{" "}
-          <Link href="/feed.xml" prefetch={false} className="underline">
-            RSS
-          </Link>
+        <main className="mx-auto w-full max-w-5xl flex-1 px-4 py-10 sm:px-6">{children}</main>
+        <footer className="mt-16 border-t border-border">
+          <div className="mx-auto flex max-w-5xl flex-col gap-6 px-4 pt-10 pb-20 text-sm sm:flex-row sm:items-start sm:justify-between sm:px-6">
+            <div>
+              <p className="flex items-center gap-2 font-semibold tracking-tight">
+                <span aria-hidden="true" className="size-3 bg-foreground" />
+                Onttle Blog
+              </p>
+              <p className="mt-2 max-w-sm text-muted-foreground">
+                A Next.js blog starter. Posts are managed in{" "}
+                <a href="https://onttle.com" className="underline underline-offset-4 hover:text-foreground">
+                  Onttle
+                </a>
+                , a headless CMS with a REST API.
+              </p>
+            </div>
+            <ul className="flex gap-6 text-muted-foreground">
+              <li>
+                <Link href="/" className="hover:text-foreground">
+                  Posts
+                </Link>
+              </li>
+              <li>
+                <Link href="/feed.xml" prefetch={false} className="hover:text-foreground">
+                  RSS
+                </Link>
+              </li>
+              <li>
+                <a href="https://github.com/onttle/onttle-examples/tree/main/blog" className="hover:text-foreground">
+                  Source
+                </a>
+              </li>
+              <li>
+                <a href="https://onttle.com/docs" className="hover:text-foreground">
+                  Docs
+                </a>
+              </li>
+            </ul>
+          </div>
         </footer>
         <SourceLink />
       </body>

@@ -15,12 +15,14 @@ Every path is under the `basePath` `/blog` (local: `http://localhost:3000/blog`)
 
 | Path | What it shows | Rendering |
 | --- | --- | --- |
-| `/` | Latest posts (`?page=`), tag list | Static shell + cached data (5 minutes) |
-| `/posts/[slug]` | Post detail, cover image, metadata | First-page posts are generated at build time; the rest on first request, then cached |
+| `/` | Intro, topics, the newest post shown large, then a card grid (`?page=`) | Static shell + cached data (5 minutes) |
+| `/posts/[slug]` | Post detail, cover, reading time, more posts, metadata | First-page posts are generated at build time; the rest on first request, then cached |
 | `/tags/[tag]` | Posts by tag | Same as above |
 | `/search?q=` | BM25 keyword search | Per request (results per query cached for 5 minutes) |
 | `/feed.xml` | RSS | Cached (5 minutes) |
 | `POST /api/revalidate` | Invalidates the `posts` cache at once | Dynamic |
+
+A post with no `cover_image` gets a cover drawn from its slug (`src/components/cover.tsx`), so the list looks complete before any image is uploaded. Light and dark mode follow the system setting.
 
 ## Onttle features used
 

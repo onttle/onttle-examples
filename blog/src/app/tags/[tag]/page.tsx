@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
-import { PostList } from "@/components/post-card";
+import { PostList, PostListSkeleton } from "@/components/post-card";
 import { listPostsByTag, listTags } from "@/lib/onttle";
 
 export async function generateStaticParams() {
@@ -21,9 +22,15 @@ async function TagPosts({ params }: { params: PageProps<"/tags/[tag]">["params"]
   if (posts.length === 0) notFound();
   return (
     <>
-      <h1 className="mb-8 text-3xl font-bold tracking-tight">
-        #{tag} <span className="text-lg font-normal text-muted-foreground">{posts.length === 1 ? "1 post" : `${posts.length} posts`}</span>
-      </h1>
+      <header className="mb-10 border-b border-border pb-8">
+        <Link href="/" className="text-sm text-muted-foreground transition-colors hover:text-foreground">
+          ← All posts
+        </Link>
+        <p className="mt-8 font-mono text-xs tracking-wide text-muted-foreground uppercase">
+          Topic · {posts.length === 1 ? "1 post" : `${posts.length} posts`}
+        </p>
+        <h1 className="mt-3 text-4xl font-bold tracking-tight">#{tag}</h1>
+      </header>
       <PostList posts={posts} empty="" />
     </>
   );
@@ -31,7 +38,7 @@ async function TagPosts({ params }: { params: PageProps<"/tags/[tag]">["params"]
 
 export default function TagPage(props: PageProps<"/tags/[tag]">) {
   return (
-    <Suspense fallback={<p className="text-muted-foreground">Loading…</p>}>
+    <Suspense fallback={<PostListSkeleton count={3} />}>
       <TagPosts params={props.params} />
     </Suspense>
   );

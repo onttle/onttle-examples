@@ -83,6 +83,15 @@ Onttle MCP `onttle_search_docs`, `onttle_get_api_reference`, `onttle_get_openapi
 - basePath가 안 붙던 곳: 일반 `<form action="/search">`, `<a href="/feed.xml">` → `next/form`, `next/link`로 교체. `NEXT_PUBLIC_SITE_URL`에 `/blog` 포함 (metadataBase가 경로를 이어 붙임).
 - 실제 프로젝트 연결 빌드에서 `generateStaticParams`가 빈 배열 → Cache Components 빌드 실패. 글이 없을 때 자리표시 경로(`_`, 404) 하나를 돌려주도록 수정.
 
+### 8단계 — 디자인 보강 (2026-12-16, Vercel Templates 제출 준비)
+
+- 첫 화면: 소개 영역(제목, 한 줄 설명, 옅은 격자 배경), 주제(태그) 칩, 최신 글 한 건을 크게, 나머지는 3열 카드 그리드. 본문 폭을 `max-w-3xl`에서 `max-w-5xl`로 넓힘(글 본문은 `max-w-3xl` 유지).
+- 표지 이미지가 없는 글: slug를 시드로 한 SVG 표지를 그려서 보여 줌(`src/components/cover.tsx`). 이미지 요청이 없고 글자색을 쓰므로 다크 모드를 그대로 따름. 데모 프로젝트의 발행 글 8건 모두 `cover_image`가 비어 있어서 필요했음.
+- 글 상세: 날짜와 읽는 시간, 표지 띠, 코드 블록 테두리, 인라인 코드 스타일, 아래에 다른 글 3건.
+- 공통: 헤더 메뉴, 푸터 링크, 목록과 글의 로딩 스켈레톤, 빈 목록 안내.
+- API 호출은 바꾸지 않음. `readingMinutes` 표시용 함수만 `src/lib/onttle.ts`에 추가.
+- 로컬 목(mock) API로 `pnpm lint`, `pnpm typecheck`, `pnpm build` 통과, 라이트·다크·모바일 화면 확인.
+
 ## 3. 막힌 점과 우회
 
 | 문제 | 우회 |

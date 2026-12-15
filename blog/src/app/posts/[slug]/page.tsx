@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
+import { PostCover } from "@/components/cover";
+import { PostList, PostMeta } from "@/components/post-card";
 import { TagLinks } from "@/components/tag-links";
-import { coverUrl, formatDate, getPostBySlug, listPosts } from "@/lib/onttle";
+import { coverUrl, getPostBySlug, listPosts } from "@/lib/onttle";
 
 // Public address of this app, basePath included (the same value as `siteUrl` in layout.tsx)
 const SITE_URL = (
@@ -74,43 +75,64 @@ async function PostBody({ params }: { params: PageProps<"/posts/[slug]">["params
           publisher: { "@type": "Organization", name: "Onttle", url: "https://onttle.com" },
         }}
       />
-      <header className="mb-8">
-        <time className="text-sm text-muted-foreground" dateTime={post.published_at ?? undefined}>
-          {formatDate(post.published_at)}
-        </time>
-        <h1 className="mt-2 text-3xl font-bold leading-tight sm:text-4xl tracking-tight">{post.data.title}</h1>
-        {post.data.excerpt && <p className="mt-3 text-lg text-muted-foreground">{post.data.excerpt}</p>}
-        <TagLinks tags={post.data.tags} className="mt-4" />
+      <header className="mx-auto max-w-3xl">
+        <Link href="/" className="text-sm text-muted-foreground transition-colors hover:text-foreground">
+          ← All posts
+        </Link>
+        <PostMeta post={post} className="mt-8" />
+        <h1 className="mt-3 text-3xl/tight font-bold tracking-tight text-balance sm:text-5xl/tight">{post.data.title}</h1>
+        {post.data.excerpt && <p className="mt-4 text-lg/relaxed text-muted-foreground text-pretty">{post.data.excerpt}</p>}
+        <TagLinks tags={post.data.tags} className="mt-6" />
       </header>
-      {cover && (
-        <Image
-          src={cover}
-          alt=""
-          width={post.data.cover_image?.meta.width ?? 1200}
-          height={post.data.cover_image?.meta.height ?? 630}
-          priority
-          className="mb-10 w-full rounded-lg border border-border"
-        />
-      )}
+      {/* A post with no cover image gets a generated one, in a shallower band */}
+      <PostCover
+        post={post}
+        priority
+        sizes="(min-width: 1024px) 976px, 100vw"
+        className={`my-10 ${cover ? "aspect-[1200/630]" : "aspect-[3/1]"}`}
+      />
       {/* body is Markdown stored in a TEXT column. Raw HTML is not rendered */}
-      <div className="prose prose-neutral max-w-none dark:prose-invert">
+      <div className="prose prose-neutral mx-auto max-w-3xl dark:prose-invert prose-headings:scroll-mt-20">
         <ReactMarkdown remarkPlugins={[remarkGfm]}>{post.data.body ?? ""}</ReactMarkdown>
       </div>
     </article>
   );
 }
 
+/** Up to three other recent posts, shown under the article. */
+async function MorePosts({ params }: { params: PageProps<"/posts/[slug]">["params"] }) {
+  const slug = decodeURIComponent((await params).slug);
+  const { posts } = await listPosts(1);
+  const others = posts.filter((p) => p.slug !== slug).slice(0, 3);
+  if (others.length === 0) return null;
+  return (
+    <section className="mt-20 border-t border-border pt-10">
+      <h2 className="mb-8 font-mono text-xs tracking-wide text-muted-foreground uppercase">More posts</h2>
+      <PostList posts={others} empty="" />
+    </section>
+  );
+}
+
+function PostSkeleton() {
+  return (
+    <div className="mx-auto max-w-3xl animate-pulse" aria-label="Loading post">
+      <div className="h-3 w-40 bg-muted" />
+      <div className="mt-4 h-10 w-4/5 bg-muted" />
+      <div className="mt-4 h-5 w-full bg-muted" />
+      <div className="mt-10 aspect-[3/1] bg-muted" />
+    </div>
+  );
+}
+
 export default function PostPage(props: PageProps<"/posts/[slug]">) {
   return (
     <>
-      <Suspense fallback={<p className="text-muted-foreground">Loading…</p>}>
+      <Suspense fallback={<PostSkeleton />}>
         <PostBody params={props.params} />
       </Suspense>
-      <p className="mt-16 text-sm">
-        <Link href="/" className="hover:underline">
-          ← All posts
-        </Link>
-      </p>
+      <Suspense>
+        <MorePosts params={props.params} />
+      </Suspense>
     </>
   );
 }
