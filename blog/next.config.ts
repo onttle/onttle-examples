@@ -13,6 +13,11 @@ const nextConfig: NextConfig = {
     // Allow only the s3_path domain returned by the Onttle files API
     remotePatterns: [{ protocol: "https", hostname: "file.onttle.com" }],
   },
+  async redirects() {
+    // A stand-alone deployment (for example from the Deploy button) has nothing at "/", because every page
+    // is under the basePath. Send "/" to the blog. The gateway only proxies /blog/*, so it never reaches this.
+    return [{ source: "/", destination: "/blog", basePath: false, permanent: false }];
+  },
   async headers() {
     // rel="canonical" as an HTTP header: one rule covers every page (Next.js build files and API routes excluded)
     return [
