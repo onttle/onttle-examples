@@ -40,8 +40,10 @@
   .lead { max-width: 42rem; font-size: .875rem; line-height: 1.7; color: var(--muted); margin: 0 0 2.5rem; }
   .lead a { text-decoration: underline; text-underline-offset: 4px; }
   ul { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr)); gap: 1rem; }
-  li a { display: flex; flex-direction: column; gap: .5rem; height: 100%; padding: 1.5rem; text-decoration: none; box-shadow: 0 0 0 1px color-mix(in oklab, var(--fg) 10%, transparent); transition: background-color .15s; }
+  li a { display: flex; flex-direction: column; height: 100%; text-decoration: none; box-shadow: 0 0 0 1px color-mix(in oklab, var(--fg) 10%, transparent); transition: background-color .15s; }
   li a:hover { background: var(--card-hover); }
+  li img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; object-position: top; background: var(--card-hover); border-bottom: 1px solid var(--line); }
+  li div { flex: 1; display: flex; flex-direction: column; gap: .5rem; padding: 1.25rem 1.5rem 1.5rem; }
   strong { font-size: .875rem; font-weight: 600; }
   li span { flex: 1; font-size: .75rem; line-height: 1.7; color: var(--muted); }
   em { font-style: normal; font-size: .75rem; font-weight: 500; }
@@ -62,14 +64,14 @@
   <h1>Example websites built on Onttle</h1>
   <p class="lead">Each example is a Next.js app that uses <a href="https://onttle.com">Onttle</a> as a headless CMS. Open one to see it running, or read its source to see how it calls the API.</p>
   <ul>
-      <li><a href="/blog"><strong>blog</strong><span>A tech blog built on Onttle (list, detail, tags, BM25 search)</span><em>example.onttle.com/blog &rarr;</em></a></li>
-      <li><a href="/help-center"><strong>help-center</strong><span>An AI help center built on Onttle (FAQs, semantic search, AI answers with sources)</span><em>example.onttle.com/help-center &rarr;</em></a></li>
-      <li><a href="/i18n-landing"><strong>i18n-landing</strong><span>A Korean and English landing page built on Onttle (translations, variables, localized columns)</span><em>example.onttle.com/i18n-landing &rarr;</em></a></li>
-      <li><a href="/feedback-board"><strong>feedback-board</strong><span>A members-only feedback board built on Onttle (sign-up, e-mail verification, permission rules, member writes)</span><em>example.onttle.com/feedback-board &rarr;</em></a></li>
-      <li><a href="/event-rsvp"><strong>event-rsvp</strong><span>A login-free meetup RSVP page built on Onttle (REFERENCE column, webhook, secret-key-only table, seat limit)</span><em>example.onttle.com/event-rsvp &rarr;</em></a></li>
-      <li><a href="/photo-portfolio"><strong>photo-portfolio</strong><span>A photo portfolio built on Onttle (OCR and AI file descriptions as alt text and tags, thumbnail presets, semantic search over file descriptions)</span><em>example.onttle.com/photo-portfolio &rarr;</em></a></li>
-      <li><a href="/shop-homepage"><strong>shop-homepage</strong><span>A mobile-first bakery homepage template where the owner edits menu, sold-out items, hours, and notices in Onttle — variables, categories, date-range filters, and ISR.</span><em>example.onttle.com/shop-homepage &rarr;</em></a></li>
-      <li><a href="/academy-homepage"><strong>academy-homepage</strong><span>A mobile-first music academy homepage template built on Onttle (class pages with SEO fields, weekly timetable, teachers by REFERENCE, trial-lesson inquiries the owner handles in Onttle)</span><em>example.onttle.com/academy-homepage &rarr;</em></a></li>
+      <li><a href="/blog"><img src="/screenshots/blog.webp" width="960" height="540" alt="Screenshot of the blog example" decoding="async"><div><strong>blog</strong><span>A tech blog built on Onttle (list, detail, tags, BM25 search)</span><em>example.onttle.com/blog &rarr;</em></div></a></li>
+      <li><a href="/help-center"><img src="/screenshots/help-center.webp" width="960" height="540" alt="Screenshot of the help-center example" decoding="async"><div><strong>help-center</strong><span>An AI help center built on Onttle (FAQs, semantic search, AI answers with sources)</span><em>example.onttle.com/help-center &rarr;</em></div></a></li>
+      <li><a href="/i18n-landing"><img src="/screenshots/i18n-landing.webp" width="960" height="540" alt="Screenshot of the i18n-landing example" decoding="async"><div><strong>i18n-landing</strong><span>A Korean and English landing page built on Onttle (translations, variables, localized columns)</span><em>example.onttle.com/i18n-landing &rarr;</em></div></a></li>
+      <li><a href="/feedback-board"><img src="/screenshots/feedback-board.webp" width="960" height="540" alt="Screenshot of the feedback-board example" loading="lazy" decoding="async"><div><strong>feedback-board</strong><span>A members-only feedback board built on Onttle (sign-up, e-mail verification, permission rules, member writes)</span><em>example.onttle.com/feedback-board &rarr;</em></div></a></li>
+      <li><a href="/event-rsvp"><img src="/screenshots/event-rsvp.webp" width="960" height="540" alt="Screenshot of the event-rsvp example" loading="lazy" decoding="async"><div><strong>event-rsvp</strong><span>A login-free meetup RSVP page built on Onttle (REFERENCE column, webhook, secret-key-only table, seat limit)</span><em>example.onttle.com/event-rsvp &rarr;</em></div></a></li>
+      <li><a href="/photo-portfolio"><img src="/screenshots/photo-portfolio.webp" width="960" height="540" alt="Screenshot of the photo-portfolio example" loading="lazy" decoding="async"><div><strong>photo-portfolio</strong><span>A photo portfolio built on Onttle (OCR and AI file descriptions as alt text and tags, thumbnail presets, semantic search over file descriptions)</span><em>example.onttle.com/photo-portfolio &rarr;</em></div></a></li>
+      <li><a href="/shop-homepage"><img src="/screenshots/shop-homepage.webp" width="960" height="540" alt="Screenshot of the shop-homepage example" loading="lazy" decoding="async"><div><strong>shop-homepage</strong><span>A mobile-first bakery homepage template where the owner edits menu, sold-out items, hours, and notices in Onttle — variables, categories, date-range filters, and ISR.</span><em>example.onttle.com/shop-homepage &rarr;</em></div></a></li>
+      <li><a href="/academy-homepage"><img src="/screenshots/academy-homepage.webp" width="960" height="540" alt="Screenshot of the academy-homepage example" loading="lazy" decoding="async"><div><strong>academy-homepage</strong><span>A mobile-first music academy homepage template built on Onttle (class pages with SEO fields, weekly timetable, teachers by REFERENCE, trial-lesson inquiries the owner handles in Onttle)</span><em>example.onttle.com/academy-homepage &rarr;</em></div></a></li>
   </ul>
 </main>
 <footer>
