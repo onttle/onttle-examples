@@ -15,6 +15,8 @@
     { "source": "/photo-portfolio", "destination": "https://onttle-examples-photo-portfolio.vercel.app/photo-portfolio" },
     { "source": "/photo-portfolio/:path*", "destination": "https://onttle-examples-photo-portfolio.vercel.app/photo-portfolio/:path*" },
     { "source": "/shop-homepage", "destination": "https://onttle-examples-shop-homepage.vercel.app/shop-homepage" },
-    { "source": "/shop-homepage/:path*", "destination": "https://onttle-examples-shop-homepage.vercel.app/shop-homepage/:path*" }
+    { "source": "/shop-homepage/:path*", "destination": "https://onttle-examples-shop-homepage.vercel.app/shop-homepage/:path*" },
+    { "source": "/academy-homepage", "destination": "https://onttle-examples-academy-homepage.vercel.app/academy-homepage" },
+    { "source": "/academy-homepage/:path*", "destination": "https://onttle-examples-academy-homepage.vercel.app/academy-homepage/:path*" }
   ]
 }

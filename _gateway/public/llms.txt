@@ -13,6 +13,7 @@ Each example shows a set of Onttle features in a working site. The README of eac
 - [event-rsvp](https://example.onttle.com/event-rsvp): A login-free meetup RSVP page built on Onttle (REFERENCE column, webhook, secret-key-only table, seat limit)
 - [photo-portfolio](https://example.onttle.com/photo-portfolio): A photo portfolio built on Onttle (OCR and AI file descriptions as alt text and tags, thumbnail presets, semantic search over file descriptions)
 - [shop-homepage](https://example.onttle.com/shop-homepage): A mobile-first bakery homepage where the owner edits menu, sold-out items, hours and notices in Onttle (variables, categories, date-range filters, ISR)
+- [academy-homepage](https://example.onttle.com/academy-homepage): A mobile-first music academy homepage template built on Onttle (class pages with SEO fields, weekly timetable, teachers by REFERENCE, trial-lesson inquiries the owner handles in Onttle)
 
 ## Source code
 
