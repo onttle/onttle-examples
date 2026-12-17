@@ -1,6 +1,9 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "cleanUrls": true,
+  "headers": [
+    { "source": "/screenshots/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=86400, stale-while-revalidate=604800" }] }
+  ],
   "rewrites": [
     { "source": "/blog", "destination": "https://onttle-examples-blog.vercel.app/blog" },
     { "source": "/blog/:path*", "destination": "https://onttle-examples-blog.vercel.app/blog/:path*" },
