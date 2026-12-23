@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://example.onttle.com/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <image:image><image:loc>https://example.onttle.com/screenshots/blog.webp</image:loc></image:image>
     <image:image><image:loc>https://example.onttle.com/screenshots/help-center.webp</image:loc></image:image>
     <image:image><image:loc>https://example.onttle.com/screenshots/i18n-landing.webp</image:loc></image:image>
@@ -11,6 +11,7 @@
     <image:image><image:loc>https://example.onttle.com/screenshots/photo-portfolio.webp</image:loc></image:image>
     <image:image><image:loc>https://example.onttle.com/screenshots/shop-homepage.webp</image:loc></image:image>
     <image:image><image:loc>https://example.onttle.com/screenshots/academy-homepage.webp</image:loc></image:image>
+    <image:image><image:loc>https://example.onttle.com/screenshots/agency-site.webp</image:loc></image:image>
   </url>
   <url><loc>https://example.onttle.com/blog</loc></url>
   <url><loc>https://example.onttle.com/help-center</loc></url>
@@ -21,4 +22,5 @@
   <url><loc>https://example.onttle.com/photo-portfolio</loc></url>
   <url><loc>https://example.onttle.com/shop-homepage</loc></url>
   <url><loc>https://example.onttle.com/academy-homepage</loc></url>
+  <url><loc>https://example.onttle.com/agency-site</loc></url>
 </urlset>

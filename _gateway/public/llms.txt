@@ -14,6 +14,7 @@ Each example shows a set of Onttle features in a working site. The README of eac
 - [photo-portfolio](https://example.onttle.com/photo-portfolio): A photo portfolio built on Onttle (OCR and AI file descriptions as alt text and tags, thumbnail presets, semantic search over file descriptions)
 - [shop-homepage](https://example.onttle.com/shop-homepage): A mobile-first bakery homepage where the owner edits menu, sold-out items, hours and notices in Onttle (variables, categories, date-range filters, ISR)
 - [academy-homepage](https://example.onttle.com/academy-homepage): A mobile-first music academy homepage template built on Onttle (class pages with SEO fields, weekly timetable, teachers by REFERENCE, trial-lesson inquiries the owner handles in Onttle)
+- [agency-site](https://example.onttle.com/agency-site): An agency company site built on Onttle (case studies with image galleries, service filters, SEO fields, and testimonials linked by REFERENCE)
 
 ## Source code
 
