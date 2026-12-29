@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Form from "next/form";
 import Link from "next/link";
+import { Analytics } from "@/components/analytics";
 import { SourceLink } from "@/components/source-link";
 import { Geist_Mono } from "next/font/google";
 // Same fonts as onttle.com: Pretendard for text, Geist Mono for code
@@ -61,6 +62,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           .
         </footer>
         <SourceLink />
+        <Analytics />
       </body>
     </html>
   );

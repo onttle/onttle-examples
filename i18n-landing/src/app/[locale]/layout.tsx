@@ -1,3 +1,4 @@
+import { Analytics } from "@/components/analytics";
 import { SourceLink } from "@/components/source-link";
 import { defaultLocale, isLocale, locales } from "@/i18n/locales";
 import { Geist_Mono } from "next/font/google";
@@ -19,6 +20,7 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[lo
       <body className="flex min-h-full flex-col font-sans">
         {children}
         <SourceLink />
+        <Analytics />
       </body>
     </html>
   );

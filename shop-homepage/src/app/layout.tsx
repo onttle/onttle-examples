@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import Link from "next/link";
+import { Analytics } from "@/components/analytics";
 import { SourceLink } from "@/components/source-link";
 import { getVariables } from "@/lib/onttle";
 import { Geist_Mono } from "next/font/google";
@@ -71,6 +72,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
           </p>
         </footer>
         <SourceLink />
+        <Analytics />
       </body>
     </html>
   );
